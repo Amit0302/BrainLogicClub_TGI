@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+
+
+		<!-- Contact Us Section Starts Here  -->
+
+		<section class="logform full_width">
+
+			<div class="logform_container content_width">
+
+				<div class="l_form box8">
+
+					<div class="ll">
+						<img th:src="@{images/l_logo.png}" alt="">
+					</div>
+					<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+
+					<div th:if="${param.logout}" class="logoutS">Logout
+						Successful</div>
+					<form method="post" action="/login">
+						<label for="username">Email <span class="star">*</span></label> <input
+							type="email" name="username" id="username"
+							placeholder="Enter Your College Mail Id" required
+							autocomplete="off"> <br> <label for="">Password
+							<span class="star">*</span>
+						</label> <input type="password" name="password" id="password"
+							placeholder="Enter Your Password" required autocomplete="off">
+						<br>
+						  <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+						<h3>
+							Forgot Password? <a th:href="@{/forgot-password}">Click Here</a>
+						</h3>
+
+						<div class="btn">
+							<button type="submit" name="signin" id="signin"
+								class="form-submit" value="login">Login</button>
+							<button type="reset">Reset</button>
+						</div>
+
+
+						<h3 class="naccount">
+							Don't have an Account? <a th:href="@{/register}">Sign Up</a>
+						</h3>
+
+					</form>
+				</div>
+
+
+			</div>
+		</section>
+
+	</section>
+</body>
+</html>

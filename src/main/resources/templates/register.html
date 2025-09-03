@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+	
+
+
+		<!-- Reg. Form Starts Here  -->
+
+		<section class="Reg_form full_width">
+			<div class="Reg_Form_Container content_width">
+				<div class="RF box12">
+					<form method="post" th:action="@{/registerUser}"
+						enctype="multipart/form-data">
+						<input type="hidden" name="role" value="ROLE_STUDENT"> <img
+							th:src="@{images/footer_logo.png}" alt="Logo">
+						<div class="head_details">
+							<h1>Registration Form</h1>
+							<hr>
+							<h3>
+								The Brain Logic Club <br> School of Computing <br>
+								Trident Academy of Technology.
+							</h3>
+							<hr>
+						</div>
+
+						<label>Name <span class="star">*</span></label> <input type="text"
+							id="name" name="name" required placeholder="Enter Your Name"
+							autocomplete="off"> <label for="email">Email <span
+							class="star">*</span></label> <input type="email" id="email" name="email"
+							required placeholder="Enter Your Email" autocomplete="off">
+						<label for="microsoft-mail">College Microsoft Email <span class="star">*</span>
+						</label> <input type="text" id="microsoft-mail" name="collegeEmail"
+							placeholder="e.g. username@trident.ac.in" autocomplete="off" required>
+
+
+						<label for="registration-number">Registration Number <span
+							class="star">*</span>
+						</label> <input type="number" id="registration-number"
+							name="registrationNumber" required
+							placeholder="Enter Your Registration Number" autocomplete="off">
+
+
+						<label for="academic-year">Academic Year: <span
+							class="star">*</span></label> <select name="academicYear"
+							id="academic-year" class="styled-select" required>
+							<option value="" disabled selected>Choose Academic Year</option>
+
+							<th:block th:each="yearObj : ${academicYear}">
+								<option th:value="${yearObj.year}" th:text="${yearObj.year}"></option>
+							</th:block>
+						</select>
+
+
+						<!-- Branch & Section Dropdown -->
+						<label for="branch_section">Branch & Section <span
+							class="star">*</span></label> <select id="branch_section"
+							name="branchAndSection" onchange="toggleOtherInput(this)">
+							<option value="" disabled selected>Select your branch</option>
+							<option value="CSE A">CSE A</option>
+							<option value="CSE B">CSE B</option>
+							<option value="CSE C">CSE C</option>
+							<option value="CST A">CST A</option>
+							<option value="CST B">CST B</option>
+							<option value="CS-IT">CS-IT</option>
+							<option value="CS-AIML">CS-AIML</option>
+							<option value="CS-DS">CS-DS</option>
+							<option value="BCA">BCA</option>
+							<option value="MCA">MCA</option>
+							<option value="Other">Other</option>
+						</select>
+
+						<!-- Other Input (hidden by default) -->
+						<div id="other-input" class="other-input"
+							style="display: none; margin-top: 5px;">
+							<label for="other_branch">Please specify:</label><br> <input
+								type="text" id="other_branch" name="branchAndSection"
+								placeholder="Enter Your Branch" autocomplete="off">
+						</div>
+
+						<!-- Year of Study Dropdown -->
+						<label for="year_of_study">Year of Study <span
+							class="star">*</span></label> <select id="year_of_study"
+							name="currentYear">
+							<option value="" disabled selected>Select year</option>
+							<option value="First Year">First Year</option>
+							<option value="Second Year">Second Year</option>
+							<option value="Third Year">Third Year</option>
+							<option value="Final Year">Final Year</option>
+						</select> <label for="contact-number">Enter Contact Number <span
+							class="star">*</span></label> <input type="tel" id="contact-number"
+							name="contactNumber" required placeholder="Enter Phone Number"
+							autocomplete="off"> <label for="whatsapp-number">Enter
+							WhatsApp Number <span class="star">*</span>
+						</label> <input type="tel" id="whatsapp-number" name="whatsappNumber"
+							required placeholder="Enter WhatsApp Number" autocomplete="off">
+
+						<!-- File Input -->
+						<label>Profile Image <span
+							class="star">*</span></label>
+						<div id="file-error"
+							style="color: yellow; font-size: 18px; font-weight: bold"></div>
+						<input type="file" name="image" id="fileUpload" class="input-file"
+							accept=".jpg,.jpeg,.png" required> <label
+							for="about-yourself">Describe about Yourself (Your
+							skills, Qualification, interests, projects, etc.) <span
+							class="star">*</span>
+						</label>
+						<textarea id="about-yourself" name="bio" cols="30" rows="5"
+							required placeholder="Describe About Yourself" autocomplete="off"></textarea>
+
+						<label for="">Enter Password <span class="star">*</span>
+						</label> <input type="password" name="password" required
+							placeholder="Enter Password" autocomplete="off"> <label
+							for="whatsapp-number">Confirm Password<span class="star">*</span>
+						</label> <input type="password" id="" required
+							placeholder="Confirm Password" autocomplete="off"> <input
+							type="submit" value="Submit"> <input type="reset"
+							value="Reset">
+					</form>
+
+
+				</div>
+			</div>
+			
+			
+		</section>
+
+
+
+		<!-- Dynamic Flash Message Popup -->
+		<div id="popup" class="popup" style="display: none;">
+			<div id="popup-content" class="popup-content">
+				<h2 id="popup-message">Placeholder Message</h2>
+				<button class="popup-button" id="okButton">OK</button>
+			</div>
+		</div>
+
+
+		<!-- Reg. Form Ends Here  -->
+
+	 <script th:inline="javascript">
+    /*<![CDATA[*/
+    let successMsg = /*[[${successMsg}]]*/ null;
+    let errorMsg = /*[[${errorMsg}]]*/ null;
+
+    if (successMsg !== null || errorMsg !== null) {
+        let popup = document.getElementById("popup");
+        let popupContent = document.getElementById("popup-content");
+        let popupMessage = document.getElementById("popup-message");
+        let okButton = document.getElementById("okButton");
+
+        popup.style.display = "block";
+
+        if (successMsg !== null) {
+            popupContent.classList.add("popup-success");
+            popupMessage.textContent = successMsg;
+        } else if (errorMsg !== null) {
+            popupContent.classList.add("popup-error");
+            popupMessage.textContent = errorMsg;
+        }
+
+        okButton.addEventListener("click", function () {
+            popup.style.display = "none";
+        });
+
+        setTimeout(() => {
+            popup.style.display = "none";
+        }, 7000);
+    }
+    /*]]>*/
+</script>
+<script th:src="@{/js/register-validation.js}"></script>
+		
+	</section>
+	
+</body>
+</html>

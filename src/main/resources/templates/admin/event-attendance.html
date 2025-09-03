@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Event Attendance</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section class="full_width ea-bg">
+			<div class="content_width">
+				<h2 class="ea-title" th:text="'Attendance for: ' + ${event.title}">Attendance</h2>
+
+				<div class="ea-table-wrapper">
+					<table class="ea-table">
+						<thead>
+							<tr>
+								<th>Sl. No</th>
+								<th>Name</th>
+								<th>Reg. No</th>
+								<th>Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="reg, iterStat : ${registrations}">
+								<td th:text="${iterStat.count}"></td>
+								<td th:text="${reg.name}"></td>
+								<td th:text="${reg.registrationNumber}"></td>
+								<td>
+									<p class="ea-attendance-status"
+										th:text="${reg.attendance} ? 'Current Status: Present' : 'Current Status: Absent'">
+										Status Placeholder</p>
+									<form
+										th:action="@{'/admin/markAttendance/' + ${reg.id} + '?eventId=' + ${event.id}}"
+										method="post" class="ea-action-form">
+										<button type="submit" name="status" value="true"
+											class="ea-btn ea-present">&#10004;</button>
+										<button type="submit" name="status" value="false"
+											class="ea-btn ea-absent">&#10007;</button>
+									</form>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+			</div>
+		</section>
+	</section>
+
+</body>
+</html>

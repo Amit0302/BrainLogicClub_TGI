@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Home</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+
+		<!-- Main Section Starts Here  -->
+
+		<main class="main full_width">
+			<section class="main_section content_width">
+				<div class="main_content box2">
+					<h2>Welcome to Brain Logic Club,</h2>
+					<h2>Trident Academy of Technology</h2>
+					<h4>Where Logic Fuels Innovation</h4>
+					<p>At Brain Logic, we believe in the power of logical thinking
+						as the cornerstone of innovation. Welcome to a vibrant community
+						where students converge to unravel the mysteries of coding, debug
+						the intricacies of logic, and shape the future through technology.</p>
+					<div class="main_social">
+						<a
+							href="https://www.linkedin.com/in/brain-logic-tech-club-6bb2622ba"
+							target="_blank" aria-label="LinkedIn"> <i
+							class="fa-brands fa-linkedin" style="color: #0a66c2;"></i>
+						</a> <a href="https://www.instagram.com/brainlogic.techclub"
+							target="_blank" aria-label="Instagram"> <i
+							class="fa-brands fa-instagram" style="color: #c32aa3;"></i>
+						</a> <a href="https://www.facebook.com/profile.php?id=61551485055253"
+							target="_blank" aria-label="Facebook"> <i
+							class="fa-brands fa-facebook" style="color: #1877f2;"></i>
+						</a> <a href="https://youtube.com/@thebrainlogicclub" target="_blank"
+							aria-label="YouTube"> <i class="fa-brands fa-youtube"
+							style="color: #ff0000;"></i>
+						</a> <a href="https://github.com/BrainLogicClub" target="_blank"
+							aria-label="YouTube"> <i class="fa-brands fa-github"
+							style="color: #ffffff;"></i>
+						</a>
+
+					</div>
+					<a th:href="@{/register}" class="rbtn">Register Now <i
+						class="fa-sharp fa-regular fa-circle-right"></i></a>
+				</div>
+
+				<div class="main_logo box2">
+					<img th:src="@{images/main_logo.png}" alt="">
+				</div>
+			</section>
+		</main>
+
+		<!-- Main Section Ends Here  -->
+
+		<!-- Mission Section Starts Here  -->
+
+		<section class="mission full_width">
+			<div class="mission_container content_width">
+				<div class="mission_img box3">
+					<img th:src="@{images/about_us_Logo.png}" alt="">
+				</div>
+				<div class="mission_desc box3">
+					<h3>~~ Our Mission ~~</h3>
+					<h4>"Our mission is to empower students with strong logical
+						thinking skills, enhance their coding capabilities, and provide a
+						platform for collaboration and knowledge exchange."</h4>
+					<div class="list">
+						<div class="line">
+							<i class="fa-solid fa-circle-check" style="color: #5e2fe9;"></i>
+							<p>Brain Logic: Cultivating logic, empowering coders, and
+								fostering innovation in every student.</p>
+						</div>
+
+						<div class="line">
+							<i class="fa-solid fa-circle-check" style="color: #d98320;"></i>
+							<p>Code debugging, events, and tips — Brain Logic: Your
+								gateway to the coding frontier.</p>
+						</div>
+						<div class="line">
+							<i class="fa-solid fa-circle-check" style="color: #50f024;"></i>
+							<p>Logic builders, code enthusiasts: Join Brain Logic for
+								innovation, collaboration, and coding excellence.</p>
+						</div>
+					</div>
+					<a th:href="@{/about}">Know More →</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Mission Section Ends Here  -->
+
+		<!-- Event Section starts Here  -->
+
+		<section class="event full_width">
+			<h5 class="heading1">Events</h5>
+			<h3 class="heading2">Club Activities</h3>
+			<div class="event_container event_container2 content_width">
+				<th:block th:each="event : ${events}">
+					<div class="event_box box4">
+						<img th:src="@{'/blc/images/event_head/' + ${event.headImage}}" th:alt="${event.title}">
+						<h3 th:text="${event.title}"></h3>
+						<p th:text="${event.smallDescription}"></p>
+						<a th:href="@{'/viewEvent/' + ${event.id}}"
+							class="view-details-btn"> View Details </a>
+					</div>
+				</th:block>
+			</div>
+			<div class="eventBtn">
+				<a th:href="@{/event}">View More Events</a>
+			</div>
+		</section>
+
+		<!-- Event Section Ends Here  -->
+
+		<!-- Team Section Starts Here  -->
+
+		<section class="team full_width">
+			<h5 class="heading1">Team</h5>
+			<h3 class="heading2">Meet Our Team</h3>
+			<div class="team_container content_width ">
+				<th:block th:each="member : ${teamList}">
+					<div class="team_member box5">
+						<div class="team_m_img">
+							<img th:src="@{'/blc/images/team/' + ${member.image}}"
+								alt="Team Member">
+						</div>
+						<h3 th:text="${member.name}">Member Name</h3>
+						<h5 th:text="${member.role}">Member Name</h5>
+						<h5 th:text="${member.academicInfo}">Role and Department</h5>
+
+						<div class="team_social">
+							<a th:if="${member.linkedin}" th:href="${member.linkedin}"
+								target="_blank" rel="noopener noreferrer"> <i
+								class="fa-brands fa-linkedin" style="color: #0a66c2;"></i>
+							</a> <a th:if="${member.instagram}" th:href="${member.instagram}"
+								target="_blank" rel="noopener noreferrer"> <i
+								class="fa-brands fa-square-instagram" style="color: #c32aa3;"></i>
+							</a> <a th:if="${member.facebook}" th:href="${member.facebook}"
+								target="_blank" rel="noopener noreferrer"> <i
+								class="fa-brands fa-facebook" style="color: #1877f2;"></i>
+							</a> <a th:if="${member.twitter}" th:href="${member.twitter}"
+								target="_blank" rel="noopener noreferrer"> <i
+								class="fa-brands fa-square-x-twitter" style="color: #1da1f2;"></i>
+							</a> <a th:if="${member.watsapp}"
+								th:href="@{'https://wa.me/' + ${member.watsapp} + '?text=Hello'}"
+								target="_blank" rel="noopener noreferrer"> <i
+								class="fa-brands fa-square-whatsapp" style="color: #25d366;"></i>
+							</a>
+						</div>
+					</div>
+				</th:block>
+			</div>
+		</section>
+
+		<!-- Team Section Ends Here  -->
+
+		<!-- Alumni Spotlight Section Starts Here  -->
+
+		<section class="alumni full_width">
+			<div class="alumni_section content_width">
+				<h3>Alumni Spotlight​</h3>
+				<div class="slide-container swiper">
+					<div class="slide-content">
+						<div class="card-wrapper swiper-wrapper">
+							<th:block th:each="alumni : ${alumniList}">
+								<div class="card swiper-slide">
+									<div class="image-content">
+										<span class="overlay"></span>
+										<div class="card-image">
+											<img th:src="@{'/blc/images/alumni/' + ${alumni.image}}"
+												alt="Alumni Image" class="card-img">
+										</div>
+									</div>
+									<div class="card-content">
+										<h2 class="name" th:text="${alumni.name}">Alumni Name</h2>
+										<h4>
+											<span th:text="${alumni.role}">Role</span><br> <span
+												th:text="${alumni.company}">Company</span>
+										</h4>
+										<p class="description" th:text="${alumni.message}">Alumni
+											message goes here...</p>
+									</div>
+								</div>
+							</th:block>
+						</div>
+						<div class="swiper-button-next swiper-navBtn"></div>
+						<div class="swiper-button-prev swiper-navBtn"></div>
+						<!-- <div class="swiper-scrollbar"></div> -->
+						<div class="swiper-pagination"></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Alumni Spotlight Section Ends Here  -->
+
+		<!-- Contact Us Section Starts Here  -->
+
+		<section class="mapform full_width">
+			<h3>Contact Us</h3>
+			<div class="mapform_container content_width">
+				<div class="map box8">
+					<iframe
+						src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3741.030736298585!2d85.80517887523801!3d20.340348881142273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a190902b2a59ce5%3A0xdfb554a4e0bafffb!2sTrident%20Academy%20of%20Technology!5e0!3m2!1sen!2sin!4v1723055793121!5m2!1sen!2sin"
+						style="border: 0;" allowfullscreen="" loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade"></iframe>
+				</div>
+				<div class="form box8">
+					<form id="contactForm" action="https://api.web3forms.com/submit"
+						method="POST">
+						<h2>
+							Have Questions <br> Get in Touch!
+						</h2>
+						<input type="hidden" name="access_key" th:value="${web3FormsApiKey}">  <input
+							type="text" id="name" name="name" placeholder="Name*" required
+							autocomplete="off"> <br> <input type="email"
+							id="email" name="email" placeholder="Email*" required
+							autocomplete="off"> <br> <input type="text"
+							id="phone" name="phone" placeholder="Phone*" required
+							autocomplete="off"> <br>
+						<textarea id="message" name="message" rows="5" cols="30"
+							placeholder="Your Message" required autocomplete="off"></textarea>
+						<br>
+						<div class="formBtnMsg">
+							<button type="submit">Send</button>
+							<button type="reset">Reset</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</section>
+
+		<!-- Loading Overlay -->
+		<div id="loadingOverlay">
+			<div class="loading-spinner"></div>
+		</div>
+
+		<!-- Form Submission Popup -->
+		<div id="formSubmissionPopup">
+			<div class="popup-content">
+				<p id="popupMessageText"></p>
+				<button id="popupCloseButton">OK</button>
+			</div>
+		</div>
+		
+		<script th:src="@{/js/contact_form.js}"></script>
+
+		<!-- Contact Us Section Ends Here  -->
+
+		<!-- CTA section Starts Here  -->
+
+		<section class="cta full_width">
+			<div class="cta_container content_width">
+				<div class="info box11">
+					<h3>
+						Join The Brain Logic Club Now <br>Become a part of Something
+						Awesome :)
+					</h3>
+				</div>
+				<div class="button_join box11">
+					<a th:href="@{/register}">Join Now ➡️</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- CTA section Ends Here  -->
+
+	</section>
+</body>
+</html>

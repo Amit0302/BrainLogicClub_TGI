@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+	<meta charset="UTF-8">
+	<title>Guest Event Registration</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section class="erg-full-width">
+			<div class="erg-content-width">
+
+				<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+				<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+
+				<h2 class="erg-form-title">Register for Event as Guest</h2>
+				<form th:action="@{/registerEventAsGuest}" method="post" class="erg-form">
+					<input type="hidden" name="eventId" th:value="${event.id}" />
+
+					<div class="erg-row">
+						<div class="erg-group">
+							<label>Full Name</label>
+							<input type="text" name="name" required />
+						</div>
+						<div class="erg-group">
+							<label>Registration Number</label>
+							<input type="text" name="registrationNumber" required />
+						</div>
+					</div>
+
+					<div class="erg-row">
+						<div class="erg-group">
+							<label>College Email</label>
+							<input type="email" name="collegeEmail" required />
+						</div>
+						<div class="erg-group">
+							<label>Personal Email</label>
+							<input type="email" name="email" required />
+						</div>
+					</div>
+
+					<div class="erg-row">
+						<div class="erg-group">
+							<label>Academic Year</label>
+							<select name="academicYear" required>
+								<option value="" disabled selected>Select Year</option>
+								<option th:each="year : ${academicYears}"
+										th:value="${year.year}"
+										th:text="${year.year}">
+								</option>
+							</select>
+						</div>
+						<div class="erg-group">
+							<label>Branch & Section</label>
+							<select name="branchAndSection" required>
+								<option value="" disabled selected>Select your branch</option>
+							<option value="CSE A">CSE A</option>
+							<option value="CSE B">CSE B</option>
+							<option value="CSE C">CSE C</option>
+							<option value="CST A">CST A</option>
+							<option value="CST B">CST B</option>
+							<option value="CS-IT">CS-IT</option>
+							<option value="CS-AIML">CS-AIML</option>
+							<option value="CS-DS">CS-DS</option>
+							<option value="BCA">BCA</option>
+							<option value="MCA">MCA</option>
+							<option value="Other">Other</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="erg-row">
+						<div class="erg-group">
+							<label>Contact Number</label>
+							<input type="text" name="contactNumber" required />
+						</div>
+					</div>
+
+					<div class="erg-submit-wrapper">
+						<button type="submit" class="erg-submit-btn">Register Now</button>
+					</div>
+				</form>
+			</div>
+		</section>
+	</section>
+</body>
+</html>

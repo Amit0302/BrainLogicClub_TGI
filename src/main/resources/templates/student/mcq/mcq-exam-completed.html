@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title>Exam Completed</title>
+</head>
+<body>
+<section id="mainContent" th:fragment="mainContent" class="mcq-completed-page">
+
+    <div class="mcq-completed-card">
+        <div class="mcq-completed-icon">
+            <i class="fa-solid fa-check-circle"></i>
+        </div>
+        <h1 class="mcq-completed-title">Exam Submitted!</h1>
+        <p class="mcq-completed-text">
+            Thank you for completing the exam. Your submission has been saved successfully.
+            You can now safely close this page.
+        </p>
+        <a th:href="@{/student/mcq-exams/attended}" class="mcq-return-btn">Return to Attended MCQ Exam List</a>
+    </div>
+<!-- This script runs as soon as the page loads in the popup -->
+    <script>
+        window.onload = function() {
+            // Check if this window was opened by another window
+            if (window.opener) {
+                // Tell the original window to navigate to this same "Thank You" page URL
+                window.opener.location.href = window.location.href;
+                
+                // Close this current popup window
+                window.close();
+            }
+        };
+    </script>
+</section>
+</body>
+</html>

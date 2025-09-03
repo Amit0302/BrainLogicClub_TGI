@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<title th:text="${instructions.exam.title} + ' - Instructions'">Exam
+	Instructions</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<div class="exam-instructions-page">
+			<div class="full_width">
+				<div class="content_width">
+					<div class="instruction-card">
+						<div class="instruction-header">
+							<p class="exam-subtitle">You are about to begin:</p>
+							<h1 class="exam-title" th:text="${instructions.exam.title}">Exam
+								Title</h1>
+						</div>
+
+						<div class="instruction-body">
+							<div class="details-section">
+								<h3 class="section-title">Key Details</h3>
+								<ul class="details-list">
+									<li><i class="fa-solid fa-list-check"></i> <strong>Total
+											Questions:</strong> <span
+										th:text="${#lists.size(instructions.questionDetails)}">3</span>
+									</li>
+									<li><i class="fa-solid fa-clock"></i> <strong>Total
+											Duration:</strong> <span
+										th:text="${instructions.totalCalculatedDuration} + ' Minutes'">60
+											Minutes</span></li>
+									<li><i class="fa-solid fa-star"></i> <strong>Total
+											Marks:</strong> <span th:text="${instructions.totalMarks}">100</span>
+									</li>
+								</ul>
+
+								<h3 class="section-title">Instructions</h3>
+								<p class="rules-text" th:text="${instructions.exam.description}">
+									General exam description and rules will be displayed here.</p>
+							</div>
+
+							<div class="questions-section">
+								<h3 class="section-title">Questions in this Exam</h3>
+								<ul class="question-list">
+									<li th:each="qDetail : ${instructions.questionDetails}"><i
+										class="fa-solid fa-code"></i>
+										<div>
+											<span th:text="${qDetail.title}">Question Title</span> <span
+												class="question-meta"
+												th:text="'(' + ${qDetail.suggestedDurationInMinutes} + ' mins, ' + ${qDetail.totalMarks} + ' marks)'"></span>
+										</div></li>
+								</ul>
+							</div>
+						</div>
+						<!-- NEW: Important Rules Section -->
+						<div class="rules-section">
+							<h3 class="section-title">Important Rules</h3>
+							<ul class="rules-list">
+								<li><i class="fa-solid fa-triangle-exclamation"></i> Do not
+									switch tabs, minimize, maximize and close the window, or open any other
+									application. This will end your exam immediately.</li>
+								<li><i class="fa-solid fa-arrows-left-right-to-line"></i>
+									Do not resize the exam window. This will also end your exam.</li>
+								<li><i class="fa-solid fa-floppy-disk"></i> You can switch
+									between questions. Your code for the previous question will be
+									saved automatically.</li>
+								<li><i class="fa-solid fa-play"></i> You can run your code
+									as many times as you want. Your final score for a question is
+									based on your last successful run.</li>
+								<li><i class="fa-solid fa-door-open"></i> When you are
+									finished with all questions, use the "Save & Exit" button to
+									submit your final attempt.</li>
+							</ul>
+							<p class="final-message">All the best for your exam. Do not
+								try to cheat in any way.</p>
+						</div>
+						<div class="instruction-footer">
+							<div class="language-selection-wrapper">
+								<label for="language-select-start">Choose Your Language</label>
+								<select id="language-select-start" name="language" required>
+									<option th:each="lang : ${languages}"
+										th:value="${#strings.toLowerCase(lang).replace('++','pp')}"
+										th:text="${lang}"></option>
+								</select>
+							</div>
+							<p>A new, clean window will open for the exam.</p>
+							<!-- The button is now a simple link with an ID -->
+							<a id="start-exam-link"
+								th:href="@{'/student/exam/' + ${instructions.exam.id} + '/start'}"
+								class="start-exam-btn"> <i class="fa-solid fa-play"></i>
+								Start Exam
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- The JavaScript to handle opening the new window -->
+		<script th:inline="javascript">
+			/*<![CDATA[*/
+			document
+					.addEventListener(
+							'DOMContentLoaded',
+							function() {
+								const startLink = document
+										.getElementById('start-exam-link');
+								const languageSelect = document
+										.getElementById('language-select-start');
+
+								if (startLink && languageSelect) {
+									startLink
+											.addEventListener(
+													'click',
+													function(event) {
+														// 1. Stop the link from navigating normally
+														event.preventDefault();
+
+														// 2. Get the base URL from the link and the selected language
+														const baseUrl = this.href;
+														const selectedLanguage = languageSelect.value;
+
+														// 3. Construct the final URL with the language parameter
+														const finalUrl = baseUrl
+																+ '?language='
+																+ selectedLanguage;
+
+														// Get the available screen dimensions, excluding the taskbar/menu bar
+														const width = screen.availWidth;
+														const height = screen.availHeight;
+
+														// Also, set the window position to the top-left corner
+														const windowFeatures = `width=${width},height=${height},left=0,top=0,menubar=no,toolbar=no,location=no,status=no,scrollbars=yes`;
+
+														// 5. Open the new, clean window
+														window.open(finalUrl,
+																'_blank',
+																windowFeatures);
+													});
+								}
+							});
+			/*]]>*/
+		</script>
+	</section>
+</body>
+</html>

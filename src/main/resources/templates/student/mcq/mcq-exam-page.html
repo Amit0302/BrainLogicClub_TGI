@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base2 :: Layout2(~{::title}, ~{::#mainContent2})}">
+<head>
+    <title th:text="${exam.title}">MCQ Exam</title>
+</head>
+<body>
+<section id="mainContent2" th:fragment="mainContent2" class="mcq-exam-page">
+  <div class="mcq-exam-header">
+        <div class="mcq-header-top">
+            <div class="mcq-exam-title" th:text="${exam.title}">Exam Title</div>
+            <div class="mcq-header-info">
+                <div class="mcq-exam-score">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Score: <span id="mcq-current-score" th:text="${submission.score}">0</span></span>
+                </div>
+                <div class="mcq-exam-timer">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Time Left: <span id="mcq-timer-display">--:--</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mcq-exam-body">
+        <!-- Left Panel for the Question -->
+        <div class="mcq-question-panel">
+           <div class="mcq-editor-container">
+                <textarea id="mcq-question-editor" th:text="${question.questionText}"></textarea>
+            </div>
+        </div>
+
+        <!-- Right Panel for the Options -->
+        <div class="mcq-options-panel">
+            <form id="mcq-question-form" th:action="@{/student/mcq-exam/submit-answer}" method="post">
+                <input type="hidden" name="submissionId" th:value="${submission.id}" />
+                <input type="hidden" name="questionId" th:value="${question.id}" />
+                <input type="hidden" name="currentQuestionIndex" th:value="${questionIndex}" />
+                
+                <ul class="mcq-options-list">
+                    <li>
+                        <input type="radio" id="optionA" name="selectedAnswer" value="A" class="mcq-option-input" required>
+                        <label for="optionA" class="mcq-option-label">
+                            <span class="mcq-option-indicator"></span>
+                            <span th:text="${question.optionA}">Option A</span>
+                        </label>
+                    </li>
+                    <li>
+                        <input type="radio" id="optionB" name="selectedAnswer" value="B" class="mcq-option-input">
+                        <label for="optionB" class="mcq-option-label">
+                            <span class="mcq-option-indicator"></span>
+                            <span th:text="${question.optionB}">Option B</span>
+                        </label>
+                    </li>
+                    <li>
+                        <input type="radio" id="optionC" name="selectedAnswer" value="C" class="mcq-option-input">
+                        <label for="optionC" class="mcq-option-label">
+                            <span class="mcq-option-indicator"></span>
+                            <span th:text="${question.optionC}">Option C</span>
+                        </label>
+                    </li>
+                    <li>
+                        <input type="radio" id="optionD" name="selectedAnswer" value="D" class="mcq-option-input">
+                        <label for="optionD" class="mcq-option-label">
+                            <span class="mcq-option-indicator"></span>
+                            <span th:text="${question.optionD}">Option D</span>
+                        </label>
+                    </li>
+                </ul>
+            </form>
+        </div>
+    </div>
+
+    <div class="mcq-exam-footer">
+        <button id="mcq-exit-btn" class="mcq-action-btn mcq-exit-btn">Save & Exit</button>
+        <button type="submit" form="mcq-question-form" class="mcq-action-btn mcq-next-btn">Submit & Next</button>
+    </div>
+
+
+<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.js"></script>
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/mode/clike/clike.min.js"></script>
+		
+    <script th:inline="javascript">
+/*<![CDATA[*/
+    window.onload = function() {
+        // --- 1. GET DATA & ELEMENTS ---
+        
+         const editor = CodeMirror.fromTextArea(document.getElementById("mcq-question-editor"), {
+                mode: "text/x-java", // Default to Java syntax highlighting
+                theme: "dracula",
+                lineNumbers: true,
+                readOnly: true, // Make it non-editable for the student
+                lineWrapping: true
+            });
+            
+            // Refresh editor to ensure it displays correctly
+            setTimeout(() => editor.refresh(), 1);
+            
+        const submissionId = /*[[${submission.id}]]*/ null;
+        const examEndTimeString = /*[[${submission.endTime}]]*/ null;
+        const questionIndex = /*[[${questionIndex}]]*/ 0;
+        const totalQuestions = /*[[${submission.shuffledQuestionIds.size()}]]*/ 1;
+
+        const timerDisplay = document.getElementById('mcq-timer-display');
+        const exitBtn = document.getElementById('mcq-exit-btn');
+      
+        // --- 3. API FUNCTION FOR EXITING (NOW WITH REDIRECTION) ---
+        function submitAndExit() {
+            const csrfToken = document.querySelector("meta[name='_csrf']").getAttribute("content");
+            const csrfHeader = document.querySelector("meta[name='_csrf_header']").getAttribute("content");
+
+            const formData = new FormData();
+            formData.append('submissionId', submissionId);
+
+            fetch('/student/mcq-exam/exit', {
+                method: 'POST',
+                headers: {
+                    [csrfHeader]: csrfToken
+                },
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    // ✅ Redirect the original window to a "completed" page
+                    if(window.opener) {
+                        window.opener.location.href = '/student/mcq-exam/completed';
+                    }
+                    // ✅ Close the current exam window
+                    window.close();
+                } else {
+                    alert("An error occurred while submitting your exam.");
+                }
+            })
+            .catch(error => {
+                console.error("Error exiting exam:", error);
+                alert("A network error occurred. Your exam could not be submitted.");
+            });
+        }
+        
+        const questionForm = document.getElementById('mcq-question-form');
+        const nextBtn = document.querySelector('.mcq-next-btn');
+
+        if (questionForm && nextBtn) {
+            questionForm.addEventListener('submit', function() {
+                // Disable the button immediately on submission
+                nextBtn.disabled = true;
+                // Optional: Change the text to show it's working
+                nextBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+            });
+        }
+
+        // --- 4. TIMER LOGIC ---
+        if (timerDisplay && examEndTimeString) {
+            const endTime = new Date(examEndTimeString).getTime();
+            const timerInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = endTime - now;
+
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.textContent = "Time's Up!";
+                    alert("Time is up! Your exam will now be submitted.");
+                    submitAndExit(); // Call the updated function
+                    return;
+                }
+                
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // --- 5. ANTI-CHEATING LOGIC (ADAPTED & IMPLEMENTED) ---
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', function (e) {
+            if (e.keyCode === 123) { e.preventDefault(); alert("Developer tools are disabled."); }
+        });
+
+        let hasExitedMcq = false;
+        let isWindowResizedMcq = false;
+
+        function handleMcqExitIntent() {
+            if (hasExitedMcq) return;
+
+            setTimeout(() => {
+                if (!document.hasFocus() && (document.hidden || isWindowResizedMcq)) {
+                    hasExitedMcq = true;
+                    // No alert needed here, as the redirection is the confirmation
+                    submitAndExit(); // Call the updated function
+                }
+            }, 200);
+        }
+
+        window.addEventListener('resize', () => { isWindowResizedMcq = true; });
+        window.addEventListener('blur', handleMcqExitIntent);
+        document.addEventListener('visibilitychange', handleMcqExitIntent);
+        document.addEventListener('copy', e => e.preventDefault());
+        document.addEventListener('cut', e => e.preventDefault());
+        document.addEventListener('paste', e => e.preventDefault());
+
+        // --- 6. EVENT LISTENERS ---
+        if(exitBtn) {
+            exitBtn.addEventListener('click', () => {
+                if(confirm('Are you sure you want to end your exam?')) {
+                    submitAndExit(); // Call the updated function
+                }
+            });
+        }
+        
+     // --- Add this inside your window.onload function ---
+
+        document.addEventListener('keydown', function (e) {
+            // Check for F5 key
+            if (e.keyCode === 116) {
+                e.preventDefault(); // Stop the default refresh action
+                alert("Refreshing the page is disabled during the exam.");
+            }
+            // Check for Ctrl+R
+            if (e.ctrlKey && e.keyCode === 82) {
+                e.preventDefault(); // Stop the default refresh action
+                alert("Refreshing the page is disabled during the exam.");
+            }
+            if (e.ctrlKey && e.keyCode === 84) {
+                e.preventDefault(); // Stop the default new tab action
+                alert("Opening a new tab is disabled during the exam.");
+            }
+        });
+    };
+/*]]>*/
+</script>
+
+</section>
+</body>
+</html>

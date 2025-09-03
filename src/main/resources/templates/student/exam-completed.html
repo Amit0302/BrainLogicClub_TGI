@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base2 :: Layout2(~{::title}, ~{::#mainContent2})}">
+<head>
+    <title>Exam Completed</title>
+</head>
+<body>
+<section th:fragment="mainContent2" id="mainContent2">
+    <div class="blc-exam-completed-page">
+        <div class="completed-card">
+            <div class="completed-icon">
+                <i class="fa-solid fa-check-circle"></i>
+            </div>
+            <h1 class="completed-title">Thank You!</h1>
+            <p class="completed-text">
+                Your submission has been recorded successfully.
+                You can view your results and history on your dashboard.
+            </p>
+            <a th:href="@{/student/}" class="completed-btn">Go to Dashboard</a>
+        </div>
+    </div>
+
+
+    <script>
+        window.onload = function() {
+           
+            if (window.opener) {
+                
+                window.opener.location.href = window.location.href;
+                
+               
+                window.close();
+            }
+        };
+    </script>
+</section>
+</body>
+</html>

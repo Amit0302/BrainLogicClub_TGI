@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<title th:text="'Edit Question: ' + ${question.title}">Edit
+	Question</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<div class="full_width">
+			<div class="content_width">
+
+				<a
+					th:href="@{'/admin/coding/exam/' + ${question.exam.id} + '/questions'}"
+					class="cq-back-link">&larr; Back to Question List</a>
+
+				<h2 class="cq-heading"
+					th:text="'Edit Question: ' + ${question.title}">Edit Question</h2>
+
+				<div class="cq-form-container">
+					<form
+						th:action="@{'/admin/coding/question/update/' + ${question.id}}"
+						method="post" th:object="${question}" class="cq-form">
+
+						<div class="cq-form-group">
+							<label for="title" class="cq-form-label">Question Title</label> <input
+								type="text" th:field="*{title}" id="title" class="cq-form-input"
+								required />
+						</div>
+						<div class="cq-form-group">
+							<label for="objective" class="cq-form-label">Objective</label>
+							<textarea th:field="*{objective}" id="objective" rows="3"
+								class="cq-form-textarea" required></textarea>
+						</div>
+						<div class="cq-form-group">
+							<label for="task" class="cq-form-label">Task</label>
+							<textarea th:field="*{task}" id="task" rows="4"
+								class="cq-form-textarea" required></textarea>
+						</div>
+						<div class="cq-grid-2-col">
+							<div class="cq-form-group">
+								<label for="inputFormat" class="cq-form-label">Input
+									Format</label>
+								<textarea th:field="*{inputFormat}" id="inputFormat" rows="3"
+									class="cq-form-textarea"></textarea>
+							</div>
+							<div class="cq-form-group">
+								<label for="outputFormat" class="cq-form-label">Output
+									Format</label>
+								<textarea th:field="*{outputFormat}" id="outputFormat" rows="3"
+									class="cq-form-textarea"></textarea>
+							</div>
+						</div>
+						<div class="cq-form-group">
+							<label for="constraints" class="cq-form-label">Constraints</label>
+							<textarea th:field="*{constraints}" id="constraints" rows="2"
+								class="cq-form-textarea"></textarea>
+						</div>
+						<div class="cq-form-group">
+							<label for="timeLimitSeconds" class="cq-form-label">Time
+								Limit (seconds)</label> <input type="number"
+								th:field="*{timeLimitSeconds}" id="timeLimitSeconds"
+								class="cq-form-input" min="1" max="10" />
+						</div>
+
+						<div class="cq-form-group">
+							<label for="duration" class="cq-form-label">Suggested
+								Duration (in minutes)</label> <input type="number"
+								th:field="*{suggestedDurationInMinutes}" id="duration"
+								class="cq-form-input" min="1" placeholder="e.g., 15" />
+						</div>
+
+						
+
+						<button type="submit" class="cq-btn" style="margin-top: 20px;">Save
+							Changes</button>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		
+	</section>
+</body>
+</html>

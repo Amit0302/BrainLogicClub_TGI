@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<title th:text="'Test Cases for ' + ${question.title}">Manage
+	Test Cases</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<div class="full_width">
+			<div class="content_width">
+
+				<a
+					th:href="@{'/admin/coding/exam/' + ${question.exam.id} + '/questions'}"
+					class="cq-back-link">&larr; Back to Question List</a>
+				<h2 class="cq-heading"
+					th:text="'Manage Test Cases for: ' + ${question.title}">Test
+					Cases</h2>
+
+				<div class="cq-form-container">
+					<h3>Add New Test Case</h3>
+					<form
+						th:action="@{'/admin/coding/question/' + ${question.id} + '/testcase/add'}"
+						method="post" th:object="${newTestCase}" class="cq-form">
+						<div class="cq-grid-2-col">
+							<div class="cq-form-group">
+								<label for="input" class="cq-form-label">Input Data</label>
+								<textarea th:field="*{input}" id="input" rows="5"
+									class="cq-form-textarea" required></textarea>
+							</div>
+							<div class="cq-form-group">
+								<label for="expectedOutput" class="cq-form-label">Expected
+									Output</label>
+								<textarea th:field="*{expectedOutput}" id="expectedOutput"
+									rows="5" class="cq-form-textarea" required></textarea>
+							</div>
+						</div>
+						<div class="cq-form-group"
+							style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+							<input type="checkbox" th:field="*{sample}" id="isSample"
+								style="width: auto;" /> <label for="isSample"
+								class="cq-form-label" style="margin-bottom: 0;">Is this
+								a sample test case? (Visible to students)</label>
+						</div>
+						<button type="submit" class="cq-btn">Add Test Case</button>
+					</form>
+				</div>
+
+				<div class="cq-list-container">
+					<h3 class="cq-list-heading">Existing Test Cases</h3>
+					<div th:if="${#lists.isEmpty(testCases)}" class="cq-no-questions">
+						<p>No test cases have been added for this question yet.</p>
+					</div>
+					<table class="cex-table" th:unless="${#lists.isEmpty(testCases)}">
+						<thead>
+							<tr>
+								<th>ID</th>
+								<th>Input</th>
+								<th>Expected Output</th>
+								<th>Is Sample?</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="tc : ${testCases}">
+								<td data-label="ID" th:text="${tc.id}">1</td>
+								<td data-label="Input"><pre th:text="${tc.input}"
+										style="white-space: pre-wrap; font-family: inherit;"></pre></td>
+								<td data-label="Expected Output"><pre
+										th:text="${tc.expectedOutput}"
+										style="white-space: pre-wrap; font-family: inherit;"></pre></td>
+								<td data-label="Is Sample?"
+									th:text="${tc.sample ? 'Yes' : 'No'}">Yes</td>
+								<td data-label="Actions">
+									<div class="cex-action-group">
+										<a th:href="@{'/admin/coding/testcase/' + ${tc.id} + '/edit'}"
+											class="cex-action-btn edit">Edit</a>
+
+										<form
+											th:action="@{'/admin/coding/testcase/' + ${tc.id} + '/delete'}"
+											method="post"
+											onsubmit="return confirm('Are you sure you want to delete this test case?');">
+											<button type="submit" class="cex-action-btn delete">Delete</button>
+										</form>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+			</div>
+		</div>
+	</section>
+</body>
+</html>

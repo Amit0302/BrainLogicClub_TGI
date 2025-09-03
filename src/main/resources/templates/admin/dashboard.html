@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+</head>
+<body>
+
+	<section th:fragment="mainContent" id="mainContent">
+
+		<!-- box Section Starts Here  -->
+
+		<section class="lbox full_width">
+			<div class="lbox_container content_width">
+				<h1>Dashboard</h1>
+			</div>
+		</section>
+
+		<!-- box Section Ends Here  -->
+
+		<section id="admin-dash-sec" class="full_width">
+			<div class="content_width dashboard-flex">
+
+				<!-- Left Sidebar -->
+				<div class="admin-sidebar">
+					<img th:src="@{'/blc/images/profile_image/' + ${user.profileImage}}"
+						alt="Admin Image" class="admin-avatar">
+					<h2>
+						Welcome, <span th:text="${user.name}"></span>
+					</h2>
+					<p class="admin-quote">"Great leaders don't set out to be a
+						leader, they set out to make a difference."</p>
+
+					<a th:href="@{'/admin/profile/'+ ${user.id}}"
+						class="admin-profile-btn">View Profile</a>
+				</div>
+
+				<!-- Right Grid -->
+				<div class="admin-dash-grid">
+					<a th:href="@{/admin/students}" class="admin-dash-card"> <i
+						class="fa-solid fa-address-card"></i>
+						<h3>Manage Students & Admins</h3>
+						<hr>
+					</a> 
+
+					<a th:href="@{/admin/approveStudents}" class="admin-dash-card"> <i class="fa-solid fa-person-circle-check"></i>
+						<h3>Approve Students</h3>
+						<hr>
+					</a>
+					 <a th:href="@{/admin/events}" class="admin-dash-card"> <i
+						class="fa-solid fa-calendar-days"></i>
+						<h3>Manage Events</h3>
+						<hr>
+					</a> <a th:href="@{/admin/gallery}" class="admin-dash-card"> <i
+						class="fa-solid fa-image"></i>
+						<h3>Manage Gallery</h3>
+						<hr>
+					</a> <a th:href="@{/admin/team}" class="admin-dash-card"> <i
+						class="fa-solid fa-users"></i>
+						<h3>Manage Team</h3>
+						<hr>
+					</a> <a th:href="@{/admin/alumni}" class="admin-dash-card"><i
+						class="fa-solid fa-graduation-cap"></i>
+						<h3>Manage Alumni Spotlight​</h3>
+						<hr> </a> <a th:href="@{/admin/academicYear}"
+						class="admin-dash-card"><i class="fa-solid fa-calendar"></i>
+						<h3>Manage Academic Year​</h3>
+						<hr> </a>
+						
+						 <a th:href="@{/admin/downloadD}"
+						class="admin-dash-card"><i class="fa-solid fa-file-arrow-down"></i>
+						<h3>Download List of Users​</h3>
+						<hr> </a>
+						
+						 <a th:href="@{/admin/coding/exams}"
+						class="admin-dash-card"><i class="fa-solid fa-laptop-code"></i>
+						<h3>​Create Coding Exam</h3>
+						<hr> </a>		
+						
+						 <a th:href="@{/admin/mcq/manage-exams}"
+						class="admin-dash-card"><i class="fa-solid fa-laptop-code"></i>
+						<h3>​Create MCQ Exam</h3>
+						<hr> </a>
+
+						
+						
+
+				</div>
+
+			</div>
+		</section>
+	</section>
+
+</body>
+</html>

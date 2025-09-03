@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title>MCQ Exams</title>
+</head>
+<body>
+<section id="mainContent" th:fragment="mainContent" class="mcq-student-container">
+
+    <div class="mcq-student-header">
+        <h1>Available MCQ Exams</h1>
+        <p>Select an active exam to test your knowledge. Good luck!</p>
+    </div>
+
+    <div class="mcq-exam-grid">
+        <div th:each="exam : ${examPage.content}" class="mcq-exam-card">
+            <div>
+                <h2 class="mcq-card-title" th:text="${exam.title}">Exam Title</h2>
+                <p class="mcq-card-description" th:text="${exam.description}">Exam description goes here...</p>
+            </div>
+            <div class="mcq-card-footer">
+                <span class="mcq-card-duration" th:text="${exam.durationInMinutes} + ' Minutes'">45 Minutes</span>
+              <a th:if="${exam.status == 'ACTIVE'}" th:href="@{/student/mcq-exam/{examId}/instructions(examId=${exam.id})}" class="mcq-start-btn">Start Exam</a>
+                <a th:if="${exam.status != 'ACTIVE'}"  class="mcq-start-btn inactive">Not Available</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div th:if="${examPage.totalPages > 1}" class="mcq-pagination">
+        <a th:href="${currentPage > 0} ? @{/student/mcq-exams(page=${currentPage - 1})} : '#'" 
+           th:classappend="${currentPage == 0} ? 'disabled' : ''">Previous</a>
+
+        <span th:each="i : ${#numbers.sequence(0, examPage.totalPages - 1)}">
+            <a th:href="@{/student/mcq-exams(page=${i})}" 
+               th:classappend="${currentPage == i} ? 'active' : ''"
+               th:text="${i + 1}">1</a>
+        </span>
+
+        <a th:href="${currentPage < examPage.totalPages - 1} ? @{/student/mcq-exams(page=${currentPage + 1})} : '#'"
+           th:classappend="${currentPage == examPage.totalPages - 1} ? 'disabled' : ''">Next</a>
+    </div>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title>My Attended Exams</title>
+</head>
+<body>
+<section id="mainContent" th:fragment="mainContent" class="mcq-student-container">
+
+    <div class="mcq-student-header">
+        <h1>My Attended MCQ Exams</h1>
+        <p>Review your performance and see how you stacked up against the competition.</p>
+    </div>
+
+    <div class="mcq-exam-grid">
+        <div th:each="submission : ${submissionPage.content}" class="mcq-exam-card">
+            <div>
+                <h2 class="mcq-card-title" th:text="${submission.exam.title}">Exam Title</h2>
+                <p class="mcq-card-score">Your Score: <strong th:text="${submission.score}">25</strong></p>
+            </div>
+            <div class="mcq-card-footer">
+                <span class="mcq-card-date" th:text="'Completed on: ' + ${#temporals.format(submission.endTime, 'dd-MMM-yyyy')}">Completed on: 18-Aug-2025</span>
+                <a th:href="@{/student/mcq-exam/{examId}/results(examId=${submission.exam.id})}" class="mcq-details-btn">View Details</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div th:if="${submissionPage.totalPages > 1}" class="mcq-pagination">
+        <a th:href="${currentPage > 0} ? @{/student/mcq-exams/attended(page=${currentPage - 1})} : '#'" 
+           th:classappend="${currentPage == 0} ? 'disabled' : ''">Previous</a>
+
+        <span th:each="i : ${#numbers.sequence(0, submissionPage.totalPages - 1)}">
+            <a th:href="@{/student/mcq-exams/attended(page=${i})}" 
+               th:classappend="${currentPage == i} ? 'active' : ''"
+               th:text="${i + 1}">1</a>
+        </span>
+
+        <a th:href="${currentPage < submissionPage.totalPages - 1} ? @{/student/mcq-exams/attended(page=${currentPage + 1})} : '#'"
+           th:classappend="${currentPage == submissionPage.totalPages - 1} ? 'disabled' : ''">Next</a>
+    </div>
+
+</section>
+</body>
+</html>

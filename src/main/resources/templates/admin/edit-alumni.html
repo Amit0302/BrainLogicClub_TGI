@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Edit Alumni</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section class="alumni-management-section full_width">
+			<div class="alumni-edit-formbox">
+				<h2>Edit Alumni</h2>
+				<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+				<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+				<form th:action="@{/admin/updateAlumni}" method="post"
+					enctype="multipart/form-data">
+					<input type="hidden" name="id" th:value="${alumni.id}" />
+
+					<div class="alumni-form-group">
+						<label>Name</label> <input type="text" name="name"
+							th:value="${alumni.name}" required />
+					</div>
+					<div class="alumni-form-group">
+						<label>Role</label> <input type="text" name="role"
+							th:value="${alumni.role}" required />
+					</div>
+					<div class="alumni-form-group">
+						<label>Company</label> <input type="text" name="company"
+							th:value="${alumni.company}" required />
+					</div>
+					<div class="alumni-form-group">
+						<label>Message</label>
+						<textarea name="message" rows="3" required
+							th:text="${alumni.message}"></textarea>
+					</div>
+					<div class="alumni-form-group">
+						<label>Upload New Image (optional)</label> <input type="file"
+							name="imageFile" accept="image/*" class="input-file" />
+					</div>
+					<div class="current-image-preview">
+						<p>Current Image:</p>
+						<img th:src="@{'/blc/images/alumni/' + ${alumni.image}}"
+							alt="Current Alumni Image" width="140" />
+					</div>
+					<button type="submit" class="alumni-submit-btn">Update
+						Alumni</button>
+				</form>
+			</div>
+		</section>
+	</section>
+</body>
+</html>

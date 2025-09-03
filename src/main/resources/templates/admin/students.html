@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Students</title>
+</head>
+<body>
+
+	<section th:fragment="mainContent" id="mainContent">
+
+
+
+		<!-- Students Section Starts Here  -->
+
+		<section class="student-table-section full_width">
+		<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+		<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+			<div class="content_width">
+				<div class="table-responsive">
+					<table class="student-table">
+						<h2 class="table-title">Registered Students</h2>
+						<div class="student-search-bar">
+							<div>
+								<h4>Total Students: [[${totalStudents}]]</h4>
+							</div>
+							<div>
+								<form th:action="@{/admin/students}" method="get"
+									class="student-search-form">
+									<input type="text" name="det"
+										placeholder="Search by Name or Reg. Number"
+										th:value="${searchValue}" class="student-search-input"
+										autocomplete="off" />
+									<button type="submit" class="student-search-btn">Search</button>
+								</form>
+							</div>
+						</div>
+
+						<thead>
+							<tr>
+								<th>Sl No</th>
+								<th>Profile</th>
+								<th>Name</th>
+								<th>Email</th>
+								<th>Reg. No.</th>
+								<th>Academic Year</th>
+								<th>Branch & Section</th>
+								<th>Year</th>
+								<th>Contact</th>
+								<th>Status</th>
+								<th>Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="student, iterStat : ${students}">
+								<td th:text="${iterStat.count}">1</td>
+								<td><img
+									th:src="@{'/blc/images/profile_image/'+ ${student.profileImage}}"
+									alt="Profile" class="student-img"></td>
+								<td th:text="${student.name}">John Doe</td>
+								<td>P: <span th:text="${student.email}">john@example.com</span><br>
+									C: <span th:text="${student.collegeEmail}">john@tat.ac.in</span></td>
+								<td th:text="${student.registrationNumber}">123456</td>
+								<td th:text="${student.academicYear}">2021-2025</td>
+								<td th:text="${student.branchAndSection}">CSE A</td>
+								<td th:text="${student.currentYear}">3rd</td>
+								<td th:text="${student.contactNumber}">9876543210</td>
+								<td><span
+									th:text="${student.isEnable ? 'Enabled' : 'Disabled'}"
+									th:classappend="${student.isEnable ? 'status-active' : 'status-disabled'}">
+								</span></td>
+								<td><a
+									th:href="@{'/admin/openEditStudent/' + ${student.id}}"
+									class="btn-edit">Edit</a> <a
+									th:href="@{'/admin/changeStudentStatus/' + ${student.id}}"
+									class="btn-delete"> Change Status </a></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Pagination Controls -->
+				<div class="student-pagination-controls-wrapper"
+					th:if="${studentsPage.totalPages > 1}">
+					<div class="student-pagination-controls">
+
+						<!-- Previous Button -->
+						<a th:if="${studentsPage.hasPrevious()}"
+							th:href="@{'/admin/students?page=' + ${studentsPage.number - 1}}"
+							class="student-pagination-btn">« Prev</a>
+
+						<!-- Page Numbers -->
+						<span
+							th:each="i : ${#numbers.sequence(
+                            (studentsPage.number > 2 ? studentsPage.number - 2 : 0), 
+                            (studentsPage.totalPages < 5 ? studentsPage.totalPages - 1 : 
+                             (studentsPage.number + 2 < studentsPage.totalPages ? studentsPage.number + 2 : studentsPage.totalPages - 1))
+                            )}">
+							<a th:href="@{'/admin/students?page=' + ${i}}"
+							th:classappend="${studentsPage.number == i} ? ' student-pagination-active'"
+							class="student-pagination-btn" th:text="${i + 1}">1</a>
+						</span>
+
+						<!-- Next Button -->
+						<a th:if="${studentsPage.hasNext()}"
+							th:href="@{'/admin/students?page=' + ${studentsPage.number + 1}}"
+							class="student-pagination-btn">Next »</a>
+
+					</div>
+				</div>
+				<br> <br>
+				<div class="table-responsive">
+					<table class="student-table">
+						<h2 class="table-title">Admins</h2>
+
+						<thead>
+							<tr>
+								<th>Sl No</th>
+								<th>Profile</th>
+								<th>Name</th>
+								<th>Email</th>
+								<th>Reg. No.</th>
+								<th>Academic Year</th>
+								<th>Branch & Section</th>
+								<th>Year</th>
+								<th>Contact</th>
+								<th>Status</th>
+								<th>Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="student, iterStat : ${admins}">
+								<td th:text="${iterStat.count}">1</td>
+								<td><img
+									th:src="@{'/blc/images/profile_image/'+ ${student.profileImage}}"
+									alt="Profile" class="student-img"></td>
+								<td th:text="${student.name}">John Doe</td>
+								<td><span th:text="${student.email}">john@example.com</span><br>
+									<span th:text="${student.collegeEmail}">john@tat.ac.in</span></td>
+								<td th:text="${student.registrationNumber}">123456</td>
+								<td th:text="${student.academicYear}">2021-2025</td>
+								<td th:text="${student.branchAndSection}">CSE A</td>
+								<td th:text="${student.currentYear}">3rd</td>
+								<td th:text="${student.contactNumber}">9876543210</td>
+								<td><span
+									th:text="${student.isEnable ? 'Enabled' : 'Disabled'}"
+									th:classappend="${student.isEnable ? 'status-active' : 'status-disabled'}">
+								</span></td>
+								<td><a
+									th:href="@{'/admin/openEditStudent/' + ${student.id}}"
+									class="btn-edit">Edit</a> <a
+									th:href="@{'/admin/changeStudentStatus/' + ${student.id}}"
+									class="btn-delete"> Change Status </a></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+
+			</div>
+		</section>
+
+
+
+		<!-- Students Section Ends Here  -->
+
+
+
+
+	</section>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Edit Team</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section class="team-management-section full_width">
+			<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+			<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+
+			<div class="team-edit-wrapper content_width">
+				<!-- wrapper name changed -->
+
+				<div class="team-form-panel"
+					style="max-width: 600px; margin: 0 auto;">
+					<h2>Edit Team Member</h2>
+
+					<form th:action="@{/admin/updateTeam}" method="post"
+						enctype="multipart/form-data" class="team-form">
+
+						<input type="hidden" name="id" th:value="${team.id}" />
+
+						<div class="team-form-group">
+							<label>Name</label> <input type="text" name="name"
+								th:value="${team.name}" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Academic Info</label> <input type="text"
+								name="academicInfo" th:value="${team.academicInfo}" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Role</label> <input type="text" name="role"
+								th:value="${team.role}" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Upload New Image</label> <input type="file"
+								class="input-file" name="imageFile" accept="image/*" />
+
+							<!-- Current Image Preview -->
+							<div style="margin-top: 10px;">
+								<label>Current Image:</label> <img
+									th:src="@{'/blc/images/team/' + ${team.image}}" alt="Current Image"
+									style="width: 120px; border-radius: 8px; margin-top: 5px;">
+							</div>
+						</div>
+
+						<div class="team-form-group">
+							<label>LinkedIn</label> <input type="text" name="linkedin"
+								th:value="${team.linkedin}" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Instagram</label> <input type="text" name="instagram"
+								th:value="${team.instagram}" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Facebook</label> <input type="text" name="facebook"
+								th:value="${team.facebook}" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Twitter</label> <input type="text" name="twitter"
+								th:value="${team.twitter}" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>WhatsApp</label> <input type="text" name="watsapp"
+								th:value="${team.watsapp}" required />
+						</div>
+
+						<button type="submit" class="team-submit-btn">Update
+							Member</button>
+					</form>
+				</div>
+
+			</div>
+		</section>
+	</section>
+
+</body>
+</html>

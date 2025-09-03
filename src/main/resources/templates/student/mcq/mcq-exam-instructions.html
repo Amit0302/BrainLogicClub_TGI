@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title th:text="${exam.title} + ' - Instructions'">Exam Instructions</title>
+</head>
+<body>
+<section id="mainContent" th:fragment="mainContent" class="mcq-instructions-page">
+    <div class="mcq-instruction-card">
+        <div class="mcq-instruction-header">
+            <p class="mcq-exam-subtitle">You are about to begin:</p>
+            <h1 class="mcq-exam-title" th:text="${exam.title}">Exam Title</h1>
+        </div>
+
+        <div class="mcq-instruction-body">
+            <div class="mcq-details-section">
+                <h3 class="mcq-section-title">Key Details</h3>
+                <ul class="mcq-details-list">
+                    <li><i class="fa-solid fa-clock"></i> <strong>Total Duration:</strong> <span th:text="${exam.durationInMinutes} + ' Minutes'">45 Minutes</span></li>
+                </ul>
+            </div>
+
+            <div class="mcq-rules-section">
+                <h3 class="mcq-section-title">Important Rules</h3>
+                <ul class="mcq-rules-list">
+               
+                    <li><i class="fa-solid fa-infinity"></i> You will be presented with a large number of questions. Your goal is to answer as many as you can correctly within the time limit.</li>
+                    <li><i class="fa-solid fa-hourglass-end"></i> The exam will automatically save and exit when the timer runs out, or if you manage to answer all available questions.</li>
+                    <li><i class="fa-solid fa-door-open"></i> If you wish to finish early, you can click the "Save & Exit" button at any time.</li>
+                    <li><i class="fa-solid fa-triangle-exclamation"></i> Do not switch tabs, minimize, or close the window. This will end your exam immediately.</li>
+                    <li><i class="fa-solid fa-arrows-left-right-to-line"></i> Do not resize the exam window. This will also end your exam.</li>
+                    <li><i class="fa-solid fa-forward"></i> You cannot go back to previous questions. Your choice is final for each question.</li>
+               
+                </ul>
+                <p class="mcq-final-message">All the best!</p>
+            </div>
+        </div>
+        
+        <div class="mcq-instruction-footer">
+            <p class="mcq-footer-text">A new, clean window will open for the exam.</p>
+            <a id="start-exam-link" href="#" class="mcq-start-exam-btn">
+                <i class="fa-solid fa-play"></i> Start Exam
+            </a>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+    /*<![CDATA[*/
+        document.addEventListener('DOMContentLoaded', function() {
+            const startLink = document.getElementById('start-exam-link');
+            const examId = /*[[${exam.id}]]*/ null;
+
+            if (startLink && examId) {
+                startLink.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    
+                    const finalUrl = '/student/mcq-exam/' + examId + '/start';
+                    
+                    const width = screen.availWidth;
+                    const height = screen.availHeight;
+                    const windowFeatures = `width=${width},height=${height},left=0,top=0,menubar=no,toolbar=no,location=no,status=no,scrollbars=yes`;
+
+                    window.open(finalUrl, '_blank', windowFeatures);
+                });
+            }
+        });
+    /*]]>*/
+    </script>
+</section>
+</body>
+</html>

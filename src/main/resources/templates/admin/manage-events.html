@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Manage Events</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section id="event-management-section" class="full_width">
+			<div class="event-management-container content_width">
+				<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+				<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+				<div class="event-management-grid">
+					<!-- Left: Add New Event -->
+					<div class="event-form-wrapper">
+						<h2>Add New Event</h2>
+						<form th:action="@{/admin/saveEvent}" method="post"
+							enctype="multipart/form-data" class="event-form">
+							<div class="form-group">
+								<label>Title</label> <input type="text" name="title" required />
+							</div>
+
+							<div class="form-group">
+								<label>Short Description</label>
+								<textarea name="smallDescription" rows="2" required></textarea>
+							</div>
+
+							<div class="form-group">
+								<label>Long Description</label>
+								<textarea name="largeDescription" rows="4" required></textarea>
+							</div>
+
+							<div class="form-group">
+								<label>Event Date</label> <input type="text" name="eventDate"
+									required />
+							</div>
+
+							<div class="form-group">
+								<label>Event Time</label> <input type="text" name="eventTime"
+									required />
+							</div>
+
+							<div class="form-group">
+								<label>Venue</label> <input type="text" name="eventVenue"
+									required />
+							</div>
+
+							<div class="form-group">
+								<label>Header Image</label> <input type="file" name="headImage"
+									accept="image/*" required />
+							</div>
+
+							<div class="form-group">
+								<label>Event Photos (Multiple)</label> <input type="file"
+									name="eventImages" multiple accept="image/*" />
+							</div>
+
+							<button type="submit" class="event-submit-btn">Save
+								Event</button>
+						</form>
+					</div>
+
+					<!-- Right: List of Events -->
+					<div class="event-list-wrapper">
+						<h2>All Events</h2>
+						<div class="student-search-bar">
+							<form th:action="@{/admin/events}" method="get"
+								class="student-search-form">
+								<input type="text" name="det" placeholder="Search by Title"
+									th:value="${det}" class="student-search-input"
+									autocomplete="off" />
+								<button type="submit" class="student-search-btn">Search</button>
+							</form>
+						</div>
+						<button class="student-search-btn"> <a th:href="@{/admin/downloadAllEventsPDF}">Download All Events PDF</a> </button>
+						<button class="student-search-btn"> <a th:href="@{/admin/downloadAllEventsExcel}">Download All Events Excel</a> </button>
+						<table class="event-list-table">
+							<thead>
+								<tr>
+									<th>Sl No</th>
+									<th>Title</th>
+									<th>Actions</th>
+									<th>Download All</th>
+									<th>Download Att</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="event, iter : ${events}">
+									<td th:text="${iter.index + 1}"></td>
+									<td th:text="${event.title}"></td>
+									<td>
+									<a th:href="@{'/admin/editEvent/' + ${event.id}}"
+										class="event-edit-btn">Edit</a> 
+										
+										<a
+										th:href="@{'/admin/deleteEvent/' + ${event.id}}"
+										class="event-delete-btn">Delete</a></td>
+										<td>
+										
+										<a
+										th:href="@{'/admin/downloadEventListPdf/' + ${event.id}}"
+										class="event-delete-btn">PDF</a>
+										<a
+										th:href="@{'/admin/downloadEventListExcel/' + ${event.id}}"
+										class="event-delete-btn">EXCEL</a>										
+										</td>
+										
+										<td>
+										
+										<a
+										th:href="@{'/admin/downloadEventListPdfAtt/' + ${event.id}}"
+										class="event-delete-btn">PDF</a>
+										<a
+										th:href="@{'/admin/downloadEventListExcelAtt/' + ${event.id}}"
+										class="event-delete-btn">EXCEL</a>										
+										</td>
+										
+								</tr>
+							</tbody>
+						</table>
+						<div class="event-pagination-controls"
+							th:if="${eventsPage.totalPages > 1}">
+							<a th:if="${eventsPage.hasPrevious()}"
+								th:href="@{'/admin/events?page=' + ${eventsPage.number - 1}}"
+								class="event-pagination-btn">Previous</a> <span
+								th:each="i : ${#numbers.sequence(
+        (eventsPage.number > 2 ? eventsPage.number - 2 : 0), 
+        (eventsPage.totalPages < 5 ? eventsPage.totalPages - 1 : 
+        (eventsPage.number + 2 < eventsPage.totalPages ? eventsPage.number + 2 : eventsPage.totalPages - 1)))}">
+								<a th:href="@{'/admin/events?page=' + ${i}}"
+								th:classappend="${eventsPage.number == i} ? ' event-pagination-active'"
+								class="event-pagination-btn" th:text="${i + 1}">1</a>
+							</span> <a th:if="${eventsPage.hasNext()}"
+								th:href="@{'/admin/events?page=' + ${eventsPage.number + 1}}"
+								class="event-pagination-btn">Next</a>
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+	</section>
+</body>
+</html>

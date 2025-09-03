@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Profile</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section class="admin-profile-section full_width">
+			<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+			<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+			<div class="admin-profile-container content_width">
+
+				<!-- Left: Edit Profile Form -->
+				<div class="profile-form-panel">
+					<h2>Edit Profile</h2>
+					<form th:action="@{/student/updateProfile}" method="post"
+						enctype="multipart/form-data">
+						<input type="hidden" name="id" th:value="${student.id}" />
+
+						<div class="admin-profile-image-edit">
+							<img th:src="@{'/blc/images/profile_image/' + ${student.profileImage}}"
+								alt="Student Image" class="admin-avatar">
+						</div>
+						
+						<div class="form-group">
+							<label>Profile Image</label> <input type="file" name="image"
+								class="input-file" accept="image/*">
+						</div>
+
+						<div class="form-group">
+							<label>Bio</label>
+							<textarea name="bio" rows="4" th:text="${student.bio}"></textarea>
+						</div>
+
+						<button type="submit" class="submit-btn">Update Profile</button>
+					</form>
+				</div>
+
+				<!-- Right: Update Password Form -->
+				<div class="password-form-panel">
+					<h2>Change Password</h2>
+					<form th:action="@{/student/changePassword}" method="post">
+						<input type="hidden" name="id" th:value="${student.id}" />
+						<div class="form-group">
+							<label>New Password</label> <input type="password"
+								name="newPassword" required>
+						</div>
+
+						<div class="form-group">
+							<label>Confirm Password</label> <input type="password"
+								name="confirmPassword" required>
+						</div>
+
+						<button type="submit" class="submit-btn">Update Password</button>
+					</form>
+				</div>
+
+			</div>
+		</section>
+	</section>
+</body>
+</html>

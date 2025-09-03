@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title>Admin - Edit MCQ Exam</title>
+</head>
+<body>
+<section id="mainContent" th:fragment="mainContent" class="mcq-admin-container">
+<a th:href="@{/admin/mcq/manage-exams}" class="cq-back-link">&larr; Back to Create Exam</a>
+    <!-- Form for Editing an MCQ Exam -->
+    <div class="mcq-form-card">
+    
+        <div class="mcq-card-header">Edit MCQ Exam</div>
+        
+        <!-- The form now posts to the new /update URL -->
+        <form th:action="@{/admin/mcq/exam/update}" th:object="${mcqExam}" method="post">
+            
+            <!-- IMPORTANT: Hidden input to send the exam ID back to the controller -->
+            <input type="hidden" th:field="*{id}" />
+            <!-- The createdAt field is also needed to avoid losing it on save -->
+            <input type="hidden" th:field="*{createdAt}" />
+
+
+            <div class="mcq-form-group">
+                <label for="title" class="mcq-form-label">Exam Title</label>
+                <input type="text" id="title" th:field="*{title}" class="mcq-form-input" required>
+            </div>
+            <div class="mcq-form-group">
+                <label for="description" class="mcq-form-label">Description</label>
+                <textarea id="description" th:field="*{description}" class="mcq-form-textarea" rows="3"></textarea>
+            </div>
+            <div class="mcq-form-group">
+                <label for="duration" class="mcq-form-label">Duration (in minutes)</label>
+                <input type="number" id="duration" th:field="*{durationInMinutes}" class="mcq-form-input" required min="1">
+            </div>
+
+            <!-- Also include the status field so it can be edited -->
+             <div class="mcq-form-group">
+                <label for="status" class="mcq-form-label">Status</label>
+                <select id="status" th:field="*{status}" class="mcq-form-input">
+                    <option value="ACTIVE">Active</option>
+                    <option value="INACTIVE">Inactive</option>
+                </select>
+            </div>
+
+            <button type="submit" class="mcq-submit-btn">Update Exam</button>
+            <a th:href="@{/admin/mcq/manage-exams}" class="mcq-action-btn" style="background-color: #5a6178; margin-left: 1rem;">Cancel</a>
+        </form>
+    </div>
+
+</section>
+</body>
+</html>

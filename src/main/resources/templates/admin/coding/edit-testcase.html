@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title th:text="'Edit Test Case #' + ${testCase.id}">Edit Test Case</title>
+</head>
+<body>
+<section th:fragment="mainContent" id="mainContent">
+    <div class="full_width">
+        <div class="content_width">
+
+            <a th:href="@{'/admin/coding/question/' + ${testCase.question.id} + '/testcases'}" class="cq-back-link">&larr; Back to Test Cases</a>
+            <h2 class="cq-heading" th:text="'Editing Test Case #' + ${testCase.id}">Edit Test Case</h2>
+
+            <div class="cq-form-container">
+                <h3>Update Test Case Details</h3>
+                <form th:action="@{'/admin/coding/testcase/' + ${testCase.id} + '/update'}" method="post" th:object="${testCase}" class="cq-form">
+                    <div class="cq-grid-2-col">
+                        <div class="cq-form-group">
+                            <label for="input" class="cq-form-label">Input Data</label>
+                            <textarea th:field="*{input}" id="input" rows="5" class="cq-form-textarea" required></textarea>
+                        </div>
+                        <div class="cq-form-group">
+                            <label for="expectedOutput" class="cq-form-label">Expected Output</label>
+                            <textarea th:field="*{expectedOutput}" id="expectedOutput" rows="5" class="cq-form-textarea" required></textarea>
+                        </div>
+                    </div>
+                    <div class="cq-form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                        <input type="checkbox" th:field="*{sample}" id="isSample" style="width: auto;"/>
+                        <label for="isSample" class="cq-form-label" style="margin-bottom: 0;">Is this a sample test case?</label>
+                    </div>
+                    <button type="submit" class="cq-btn">Save Changes</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+</body>
+</html>

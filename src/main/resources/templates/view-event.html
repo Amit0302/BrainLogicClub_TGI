@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Event Details</title>
+
+</head>
+<body>
+<section th:fragment="mainContent" id="mainContent">
+
+		<div class="view-event-hero-section">
+			<img th:src="@{'/blc/images/event_head/' + ${event.headImage}}"
+				alt="Event Header Image" class="view-event-hero-image">
+			<div class="view-event-hero-overlay"></div>
+			<div class="view-event-hero-content">
+				<h1 class="view-event-hero-title" th:text="${event.title}">Event
+					Title Placeholder</h1>
+				<p class="view-event-hero-small-description"
+					th:text="${event.smallDescription}">A brief and engaging
+					description of the event.</p>
+			</div>
+		</div>
+
+		<div class="view-event-content-wrapper">
+
+			<div class="view-event-details-meta-section">
+				<div class="view-event-meta-item">
+					<i
+						class="fa-solid fa-calendar view-event-icon view-event-icon-calendar"></i>
+					<p>
+						<span class="view-event-meta-label">Date:</span> <span
+							th:text="${event.eventDate}"></span>
+					</p>
+				</div>
+				<div class="view-event-meta-item">
+					<i class="fa-solid fa-clock view-event-icon view-event-icon-time"></i>
+					<p>
+						<span class="view-event-meta-label">Time:</span> <span
+							th:text="${event.eventTime}"></span>
+					</p>
+				</div>
+				<div class="view-event-meta-item">
+					<i
+						class="fa-solid fa-location-dot view-event-icon view-event-icon-venue"></i>
+					<p>
+						<span class="view-event-meta-label">Venue:</span> <span
+							th:text="${event.eventVenue}"></span>
+					</p>
+				</div>
+			</div>
+
+			<div th:if="${event.status == true}" class="er-registration-box">
+				<h2 class="er-register-heading">Register for the Event</h2>
+				<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+				<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+
+				<!-- Guest User Buttons -->
+				<div th:if="${user == null}" class="er-registration-guest-buttons">
+					<a th:href="@{'/registerEventAsGuest'(eventId=${event.id})}" class="er-register-button">Register
+						as Guest</a>
+						
+						 <a th:href="@{/register}" class="er-join-button">Join Our
+						Club</a>
+				</div>
+
+				<!-- Logged-In User Button (Dynamic) -->
+				<div th:if="${user != null}" class="er-registration-member-actions">
+					<form
+						th:action="@{${registered} ? '/withdrawEvent' : '/registerEventAsMember'}"
+						method="post">
+						<input type="hidden" name="eventId" th:value="${event.id}" />
+						<button type="submit"
+							th:text="${registered} ? 'Withdraw' : 'Register'"
+							th:classappend="${registered} ? ' er-withdraw-button' : ' er-register-button'">
+						</button>
+					</form>
+				</div>
+
+			</div>
+			
+
+			<div class="view-event-description-section">
+				<h2 class="view-event-section-heading">About This Event</h2>
+				<p class="view-event-large-description"
+					th:text="${event.largeDescription}">Long description of the
+					event goes here, providing all necessary details about the purpose,
+					activities, and benefits of attending.</p>
+			</div>
+
+			<div class="view-event-gallery-section">
+				<h2 class="view-event-section-heading">Event Gallery</h2>
+				<div th:if="${#lists.isEmpty(event.eventImages)}"
+					class="view-event-no-images">
+					<p>No images available for this event yet.</p>
+					<p class="view-event-no-images-tip">Check back later for more
+						visual updates!</p>
+				</div>
+				<div class="view-event-gallery-grid">
+					<th:block th:each="img : ${event.eventImages}">
+						<a th:href="@{'/blc/images/event_gallery/' + ${img.imageName}}"
+							data-lightbox="event-gallery" class="view-event-gallery-item">
+							<img th:src="@{'/blc/images/event_gallery/' + ${img.imageName}}"
+							alt="Event Photo" class="view-event-gallery-image">
+						</a>
+					</th:block>
+				</div>
+			</div>
+
+		</div>
+	</section>
+</body>
+</html>

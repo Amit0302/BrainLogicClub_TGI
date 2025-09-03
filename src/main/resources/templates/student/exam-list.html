@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title>Available Coding Exams</title>
+</head>
+<body>
+<section th:fragment="mainContent" id="mainContent">
+    <div class="student-exam-list-page"> <div class="full_width">
+            <div class="content_width">
+
+                <h2 class="exam-list-heading">Coding Exams</h2>
+                <p class="exam-list-subheading">Choose an exam to test your skills. Good luck!</p>
+
+                <div class="exam-card-grid">
+
+                    <div class="exam-card" th:each="exam : ${exams}" th:classappend="${exam.status == 'Open' ? 'open-exam' : 'closed-exam'}">
+                        <h3 class="exam-card-title" th:text="${exam.title}">Exam Title</h3>
+                        <p class="exam-card-description" th:text="${exam.description}">This is a short description of the coding exam and what it covers.</p>
+                        
+                        <div class="exam-card-footer">
+                            <div th:if="${exam.status == 'Open'}" class="exam-status-open">Ready to Take</div>
+                            <div th:unless="${exam.status == 'Open'}" class="exam-status-closed">Currently Closed</div>
+                        
+                            <div th:if="${exam.status == 'Open'}">
+                                 <a th:href="@{'/student/exam/' + ${exam.id}}" class="exam-action-btn">Take Exam &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div th:if="${examPage.totalElements == 0}" class="no-exams-message">
+                    <p>There are currently no coding exams available. Please check back later!</p>
+                </div>
+
+                <nav th:if="${examPage.totalPages > 1}" class="pagination-nav" aria-label="Page navigation">
+                    <ul class="pagination">
+                        <li class="page-item" th:classappend="${examPage.first ? 'disabled' : ''}">
+                            <a class="page-link" th:href="@{/student/exams(page=${currentPage - 1})}">Previous</a>
+                        </li>
+
+                        <li class="page-item" th:each="i : ${pageNumbers}" th:classappend="${i == currentPage ? 'active' : ''}">
+                            <a class="page-link" th:href="@{/student/exams(page=${i})}" th:text="${i + 1}">1</a>
+                        </li>
+
+                        <li class="page-item" th:classappend="${examPage.last ? 'disabled' : ''}">
+                            <a class="page-link" th:href="@{/student/exams(page=${currentPage + 1})}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

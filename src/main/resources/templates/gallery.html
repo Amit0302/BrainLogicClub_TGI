@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Gallery</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<!-- Gallery Part Starts Here  -->
+		<section class="gallery_g full_width">
+			<h3>Photo Gallery</h3>
+			<h3 th:if="${#lists.isEmpty(galleryImages)}">No Images Available</h3>
+			<div class="gallery_container content_width">
+				<div class="container">
+					<div class="gallery1">
+
+						<th:block th:each="img : ${galleryImages}">
+							<a th:href="@{'/blc/images/gallery/' + ${img.image}}" data-lightbox="pics">
+    <img th:src="@{'/blc/images/gallery/' + ${img.image}}" alt="">
+</a>
+						</th:block>
+
+
+					</div>
+					<!-- Pagination -->
+					<div class="home-gallery-pagination-container"
+						th:if="${galleryPage.totalPages > 1}">
+						<a th:if="${galleryPage.hasPrevious()}"
+							th:href="@{'/gallery?page=' + ${galleryPage.number - 1}}"
+							class="gallery-pagination-btn">Previous</a> <span
+							th:each="i : ${#numbers.sequence(
+				T(java.lang.Math).max(0, galleryPage.number - 2),
+				T(java.lang.Math).min(galleryPage.totalPages - 1, galleryPage.number + 2))}">
+							<a th:href="@{'/gallery?page=' + ${i}}"
+							th:classappend="${galleryPage.number == i} ? ' gallery-pagination-active'"
+							class="gallery-pagination-btn" th:text="${i + 1}">1</a>
+						</span> <a th:if="${galleryPage.hasNext()}"
+							th:href="@{'/gallery?page=' + ${galleryPage.number + 1}}"
+							class="gallery-pagination-btn">Next</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</section>
+</body>
+</html>

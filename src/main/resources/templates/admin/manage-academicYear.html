@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Manage Academic</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+
+		<section class="academic-year-section full_width">
+
+			<div class="academic-year-container content_width">
+				<div class="academic-msg-center">
+					<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+					<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+				</div>
+
+				<!-- Left Section: Add Academic Year -->
+				<div class="academic-year-form-panel">
+					<h2>Add Academic Year</h2>
+					<form th:action="@{/admin/saveAcademicYear}" method="post">
+						<div class="academic-year-form-group">
+							<label>Academic Year</label> <input type="text" name="year"
+								placeholder="e.g., 2024-2025" required />
+						</div>
+
+						<div class="academic-year-form-group">
+							<label>Is Active?</label>
+							<div class="radio-group">
+								<label><input type="radio" name="isActive" value="true"
+									checked /> Active</label> <label><input type="radio"
+									name="isActive" value="false" /> Inactive</label>
+							</div>
+						</div>
+
+						<button type="submit" class="academic-year-submit-btn">Add
+							Year</button>
+					</form>
+				</div>
+
+				<!-- Right Section: Show Academic Years -->
+				<div class="academic-year-list-panel">
+					<h2>Academic Years</h2>
+
+					<div th:if="${#lists.isEmpty(yearList)}"
+						style="text-align: center; color: red;">No Academic Years
+						Available</div>
+
+					<table class="academic-year-table"
+						th:if="${not #lists.isEmpty(yearList)}">
+						<thead>
+							<tr>
+								<th>SL No.</th>
+								<th>Year</th>
+								<th>Status</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="year, iter : ${yearList}">
+								<td th:text="${iter.index + 1}"></td>
+								<td th:text="${year.year}"></td>
+								<td><span
+									th:text="${year.isActive ? 'Active' : 'Inactive'}"
+									th:classappend="${year.isActive ? 'active-label' : 'inactive-label'}">
+								</span></td>
+								<td><a th:href="@{'/admin/changeStatus/' + ${year.id}}"
+									class="status-toggle-btn"
+									th:text="${year.isActive ? 'Deactivate' : 'Activate'}"> </a></td>
+							</tr>
+						</tbody>
+					</table>
+
+					<!-- Pagination Controls for Academic Years -->
+					<div class="academic-pagination-controls"
+						th:if="${yearPage.totalPages > 1}">
+						<a th:if="${yearPage.hasPrevious()}"
+							th:href="@{'/admin/academicYear?page=' + ${yearPage.number - 1}}"
+							class="academic-pagination-link">Previous</a> <span
+							th:each="i : ${#numbers.sequence(
+            (yearPage.number > 2 ? yearPage.number - 2 : 0), 
+            (yearPage.totalPages < 5 ? yearPage.totalPages - 1 : 
+             (yearPage.number + 2 < yearPage.totalPages ? yearPage.number + 2 : yearPage.totalPages - 1))
+            )}">
+							<a th:href="@{'/admin/academicYear?page=' + ${i}}"
+							th:classappend="${yearPage.number == i} ? ' academic-pagination-link-active'"
+							class="academic-pagination-link" th:text="${i + 1}">1</a>
+						</span> <a th:if="${yearPage.hasNext()}"
+							th:href="@{'/admin/academicYear?page=' + ${yearPage.number + 1}}"
+							class="academic-pagination-link">Next</a>
+					</div>
+
+				</div>
+				<!-- Third Section: Update Current Year for Students -->
+				<div class="academic-year-update-panel">
+					<h2>Update Current Year of Students</h2>
+					<form th:action="@{/admin/updateCurrentYear}" method="post">
+						<div class="update-current-year-form">
+							<div class="form-group">
+								<label>Select Academic Year</label> <select
+									name="selectedAcademicYear" required>
+									<option value="" disabled selected>Select Year</option>
+									<option th:each="year : ${activeAcademicYear}"
+										th:value="${year.year}" th:text="${year.year}">2024-2025</option>
+								</select>
+							</div>
+
+							<div class="form-group">
+								<label>New Current Year</label> <select name="newCurrentYear"
+									required>
+									<option value="" disabled selected>Select Current Year</option>
+									<option>First Year</option>
+									<option>Second Year</option>
+									<option>Third Year</option>
+									<option>Final Year</option>
+									<option>Alumni</option>
+								</select>
+							</div>
+						</div>
+
+						<button type="submit" class="academic-year-submit-btn">Update
+							Year</button>
+					</form>
+				</div>
+
+
+
+
+
+			</div>
+		</section>
+
+	</section>
+</body>
+</html>

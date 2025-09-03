@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title>Admin - Manage MCQ Exams</title>
+</head>
+<body>
+<section id="mainContent" th:fragment="mainContent" class="mcq-admin-container">
+<a th:href="@{/admin/}" class="cq-back-link">&larr; Back to Dashboard</a>
+    <!-- Form for Creating a New MCQ Exam -->
+    <div class="mcq-form-card">
+        <div class="mcq-card-header">Create New MCQ Exam</div>
+        <form th:action="@{/admin/mcq/create-exam}" th:object="${mcqExam}" method="post">
+            <div class="mcq-form-group">
+                <label for="title" class="mcq-form-label">Exam Title</label>
+                <input type="text" id="title" th:field="*{title}" class="mcq-form-input" placeholder="e.g., Java Fundamentals Quiz" required>
+            </div>
+            <div class="mcq-form-group">
+                <label for="description" class="mcq-form-label">Description</label>
+                <textarea id="description" th:field="*{description}" class="mcq-form-textarea" rows="3" placeholder="A brief description of the exam"></textarea>
+            </div>
+            <div class="mcq-form-group">
+                <label for="duration" class="mcq-form-label">Duration (in minutes)</label>
+                <input type="number" id="duration" th:field="*{durationInMinutes}" class="mcq-form-input" placeholder="e.g., 45" required min="1">
+            </div>
+            <button type="submit" class="mcq-submit-btn">Create Exam</button>
+        </form>
+    </div>
+
+    <!-- Table to Display Existing MCQ Exams -->
+    <div class="mcq-list-card">
+    <div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+				<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+        <div class="mcq-card-header">Existing Exams</div>
+        <div class="mcq-table-wrapper">
+            <table class="mcq-exam-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="exam : ${examPage.content}">
+                        <td th:text="${exam.title}">Java Basics</td>
+                        <td th:text="${exam.durationInMinutes} + ' mins'">30 mins</td>
+                        <td th:text="${exam.status}">INACTIVE</td>
+                        <td>
+                            <div class="mcq-action-buttons">
+                                <a th:href="@{/admin/mcq/exam/{id}/manage-questions(id=${exam.id})}" class="mcq-action-btn mcq-btn-add">Add Questions</a>
+                                <a th:href="@{/admin/mcq/exam/{id}/edit(id=${exam.id})}" class="mcq-action-btn mcq-btn-edit">Edit</a>
+                                <form th:action="@{/admin/mcq/exam/{id}/delete(id=${exam.id})}" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this exam and all its questions/submissions?');">
+                                    <button type="submit" class="mcq-action-btn mcq-btn-delete">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div th:if="${examPage.totalPages > 1}" class="mcq-pagination">
+            <a th:href="${currentPage > 0} ? @{/admin/mcq/manage-exams(page=${currentPage - 1})} : '#'" 
+               th:classappend="${currentPage == 0} ? 'disabled' : ''">Previous</a>
+
+            <span th:each="i : ${#numbers.sequence(0, examPage.totalPages - 1)}">
+                <a th:href="@{/admin/mcq/manage-exams(page=${i})}" 
+                   th:classappend="${currentPage == i} ? 'active' : ''"
+                   th:text="${i + 1}">1</a>
+            </span>
+
+            <a th:href="${currentPage < examPage.totalPages - 1} ? @{/admin/mcq/manage-exams(page=${currentPage + 1})} : '#'"
+               th:classappend="${currentPage == examPage.totalPages - 1} ? 'disabled' : ''">Next</a>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

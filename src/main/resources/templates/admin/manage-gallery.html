@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Manage Gallery</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section class="gallery-section full_width">
+			<div class="gallery-container content_width">
+
+				<!-- Upload Section -->
+				<div class="upload-section">
+					<h2>Upload Images to Gallery (Max 10 Images At a Time)</h2>
+					<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+					<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+					<form th:action="@{/admin/uploadGallery}" method="post"
+						enctype="multipart/form-data" class="upload-form">
+						<input type="file" class="input-file" name="galleryImages"
+							multiple accept="image/*" required>
+						<button type="submit">Upload</button>
+					</form>
+				</div>
+
+				<!-- Gallery Section -->
+				<div class="gallery-view-section">
+					<h2>Gallery Images</h2>
+					<div class="gallery-grid">
+						<div th:if="${#lists.isEmpty(galleryImages)}">No Images
+							Available</div>
+						<th:block th:each="img : ${galleryImages}">
+							<div class="gallery-item">
+								<a th:href="@{'/blc/images/gallery/' + ${img.image}}"
+									data-lightbox="pics"> <img
+									th:src="@{'/blc/images/gallery/' + ${img.image}}" alt="">
+								</a>
+								<form th:action="@{'/admin/deleteGallery/' + ${img.id}}"
+									method="post">
+									<button type="submit" class="delete-btn">
+										<i class="fas fa-trash-alt"></i>
+									</button>
+								</form>
+							</div>
+						</th:block>
+
+					</div>
+					<!-- Gallery Pagination Controls -->
+					<div class="gallery-pagination-controls"
+						th:if="${galleryPage.totalPages > 1}">
+						<a th:if="${galleryPage.hasPrevious()}"
+							th:href="@{'/admin/gallery?page=' + ${galleryPage.number - 1}}"
+							class="gallery-pagination-btn">Previous</a> <span
+							th:each="i : ${#numbers.sequence(
+        (galleryPage.number > 2 ? galleryPage.number - 2 : 0), 
+        (galleryPage.totalPages < 5 ? galleryPage.totalPages - 1 : 
+         (galleryPage.number + 2 < galleryPage.totalPages ? galleryPage.number + 2 : galleryPage.totalPages - 1))
+    )}">
+							<a th:href="@{'/admin/gallery?page=' + ${i}}"
+							th:classappend="${galleryPage.number == i} ? ' gallery-pagination-active'"
+							class="gallery-pagination-btn" th:text="${i + 1}">1</a>
+						</span> <a th:if="${galleryPage.hasNext()}"
+							th:href="@{'/admin/gallery?page=' + ${galleryPage.number + 1}}"
+							class="gallery-pagination-btn">Next</a>
+					</div>
+
+				</div>
+
+			</div>
+		</section>
+	</section>
+</body>
+</html>

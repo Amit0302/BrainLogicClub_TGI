@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<!-- image Section Starts Here  -->
+
+		<section class="cimage full_width">
+			<div class="cimage_container content_width">
+				<h1>Contact Us</h1>
+			</div>
+		</section>
+
+		<!-- image Section Ends Here  -->
+
+		<!-- Contact Us Section Starts Here  -->
+
+		<section class="mapform full_width">
+			<h3>Contact Us</h3>
+			<div class="mapform_container content_width">
+				<div class="map box8">
+					<iframe
+						src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3741.030736298585!2d85.80517887523801!3d20.340348881142273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a190902b2a59ce5%3A0xdfb554a4e0bafffb!2sTrident%20Academy%20of%20Technology!5e0!3m2!1sen!2sin!4v1723055793121!5m2!1sen!2sin"
+						style="border: 0;" allowfullscreen="" loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade"></iframe>
+				</div>
+				<div class="form box8">
+					<form id="contactForm" action="https://api.web3forms.com/submit"
+						method="POST">
+						<h2>
+							Have Questions <br> Get in Touch!
+						</h2>
+						<input type="hidden" name="access_key" th:value="${web3FormsApiKey}"> <input
+							type="text" id="name" name="name" placeholder="Name*" required
+							autocomplete="off"> <br> <input type="email"
+							id="email" name="email" placeholder="Email*" required
+							autocomplete="off"> <br> <input type="text"
+							id="phone" name="phone" placeholder="Phone*" required
+							autocomplete="off"> <br>
+						<textarea id="message" name="message" rows="5" cols="30"
+							placeholder="Your Message" required autocomplete="off"></textarea>
+						<br>
+						<div class="formBtnMsg">
+						<button type="submit">Send</button>
+						<button type="reset">Reset</button>
+						</div>
+					</form>
+				</div>
+
+
+			</div>
+		</section>
+
+		<!-- Loading Overlay -->
+		<div id="loadingOverlay">
+			<div class="loading-spinner"></div>
+		</div>
+
+		<!-- Form Submission Popup -->
+		<div id="formSubmissionPopup">
+			<div class="popup-content">
+				<p id="popupMessageText"></p>
+				<button id="popupCloseButton">OK</button>
+			</div>
+		</div>
+		<!-- Contact Us Section Ends Here  -->
+		
+	
+		 	<script th:src="@{/js/contact_form.js}"></script>
+	</section>
+</body>
+</html>

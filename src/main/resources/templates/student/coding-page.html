@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base2 :: Layout2(~{::title}, ~{::#mainContent2})}">
+<head>
+<title th:text="${exam.title}">Coding Exam</title>
+
+</head>
+<body>
+	<section th:fragment="mainContent2" id="mainContent2">
+		<div class="blc-coding-page-wrapper">
+			<div class="blc-coding-header">
+				<div class="header-left">
+					<h2 th:text="${currentQuestion.title}">Question Title</h2>
+				</div>
+				<div class="header-center">
+					<nav class="blc-question-nav">
+						<a th:each="q, iterStat : ${questions}"
+							th:href="@{/student/exam/{examId}/question/{questionId}(examId=${exam.id}, questionId=${q.id})}"
+							th:classappend="${q.id == currentQuestion.id} ? 'active'"
+							th:text="'Q' + ${iterStat.count}">Q1</a>
+					</nav>
+				</div>
+				<div class="blc-header-right">
+					<button id="blc-save-exit-btn" class="blc-action-btn blc-exit-btn">Save
+						& Exit</button>
+
+					<div class="blc-timer">
+						<i class="fa-solid fa-clock"></i> <span id="blc-timer-display">--:--</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="blc-panels-container">
+				<div class="blc-panel-problem">
+					<h3 class="blc-problem-title" th:text="${currentQuestion.title}">Question
+						Title</h3>
+					<h4>Problem Statement</h4>
+					<p th:text="${currentQuestion.task}"></p>
+					<h4>Input Format</h4>
+					<p th:text="${currentQuestion.inputFormat}"></p>
+					<h4>Output Format</h4>
+					<p th:text="${currentQuestion.outputFormat}"></p>
+					<h4>Constraints</h4>
+					<pre class="blc-constraints-box"
+						th:text="${currentQuestion.constraints}"></pre>
+					<div th:each="sample, iterStat : ${sampleTestCases}">
+						<h4>
+							Sample Input <span th:text="${iterStat.count}"></span>
+						</h4>
+						<pre class="blc-sample-box" th:text="${sample.input}"></pre>
+						<h4>
+							Sample Output <span th:text="${iterStat.count}"></span>
+						</h4>
+						<pre class="blc-sample-box" th:text="${sample.expectedOutput}"></pre>
+					</div>
+				</div>
+				<div class="blc-splitter"></div>
+				<div class="blc-panel-editor">
+					<div class="blc-editor-controls">
+						<strong>Language:</strong> <span
+							th:text="${#strings.capitalize(savedLanguage.replace('pp','++'))}"></span>
+					</div>
+					<div class="blc-editor-container">
+						<textarea id="blc-code-editor" name="code" th:text="${savedCode}"></textarea>
+					</div>
+					<div class="blc-editor-footer">
+						<button type="button" id="blc-run-btn"
+							class="blc-action-btn blc-run-btn">Run Code</button>
+					</div>
+					<div id="blc-results-wrapper" class="blc-results-wrapper">
+						<!-- The results will be placed here by our new JavaScript -->
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- JavaScript Libraries -->
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.js"></script>
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/mode/clike/clike.min.js"></script>
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/mode/python/python.min.js"></script>
+			
+			<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+			
+
+		<!-- This is the ONLY JavaScript needed now -->
+		<script th:inline="javascript">
+/*<![CDATA[*/
+    window.onload = function() {
+        // --- 1. GET DATA & ELEMENTS ---
+        const currentQuestionId = /*[[${currentQuestion.id}]]*/ null;
+        const examId = /*[[${exam.id}]]*/ null; // Add this line
+        const savedCode = /*[[${savedCode}]]*/ null;
+        const savedLanguage = /*[[${savedLanguage}]]*/ 'java';
+        const codeTextArea = document.getElementById("blc-code-editor");
+        const questionTabs = document.querySelectorAll('.blc-question-nav a');
+        const exitBtn = document.getElementById("blc-save-exit-btn"); // Find the button
+        const timerDisplay = document.getElementById('blc-timer-display');
+        const examEndTimeString = /*[[${examEndTime}]]*/ null;
+        const runBtn = document.getElementById('blc-run-btn');
+        const resultsWrapper = document.getElementById('blc-results-wrapper');
+       
+
+        if (!codeTextArea) { return; }
+       
+        // --- 2. INITIALIZE CODEMIRROR ---
+        const modes = { java: "text/x-java", cpp: "text/x-c++src", python: "text/x-python" };
+        const editor = CodeMirror.fromTextArea(codeTextArea, {
+            theme: "dracula",
+            lineNumbers: true,
+            mode: modes[savedLanguage] || "text/x-java",
+            autoCloseBrackets: true,
+            matchBrackets: true
+        });
+        
+        // --- 3. THE API SAVE FUNCTION ---
+        // This function sends the code to the controller method we just added.
+       function saveCodeProgress() {
+         const csrfToken = document.querySelector("meta[name='_csrf']").getAttribute("content");
+           const csrfHeader = document.querySelector("meta[name='_csrf_header']").getAttribute("content");
+           const data = {
+               questionId: currentQuestionId,
+               code: editor.getValue(),
+               language: savedLanguage // Use the fixed language for this exam
+           };
+           console.log("Saving progress for question " + currentQuestionId);
+           // This returns the 'fetch' promise, which is important for waiting
+           return fetch('/student/api/save-progress', {
+              method: 'POST',
+               headers: { 'Content-Type': 'application/json', [csrfHeader]: csrfToken },
+                body: JSON.stringify(data)
+            });
+       }
+        
+        
+        
+       function initiateRun() {
+    	    runBtn.disabled = true;
+    	    runBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Judging...';
+    	    resultsWrapper.innerHTML = ''; // Clear old results
+
+    	    const csrfToken = document.querySelector("meta[name='_csrf']").getAttribute("content");
+    	    const csrfHeader = document.querySelector("meta[name='_csrf_header']").getAttribute("content");
+    	    
+    	    // Prepare data object to send
+    	    const data = {
+    	        questionId: currentQuestionId,
+    	        code: editor.getValue(),
+    	        language: savedLanguage
+    	    };
+
+    	    fetch('/student/api/run', {
+    	        method: 'POST',
+    	        headers: { 'Content-Type': 'application/json', [csrfHeader]: csrfToken },
+    	        body: JSON.stringify(data)
+    	    })
+    	    .then(response => {
+    	        if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    	        return response.json();
+    	    })
+    	    .then(data => {
+    	        if (data.submissionId) {
+    	            resultsWrapper.innerHTML = `<div class="blc-results-panel success"><h4><i class="fa-solid fa-spinner fa-spin"></i> Your code is being judged...</h4></div>`;
+    	            
+    	            // Connect WebSocket and listen for judge results updates
+    	            const socket = new SockJS('http://localhost:1111/ws');
+    	            const stompClient = Stomp.over(socket);
+
+    	            stompClient.connect({}, () => {
+    	                stompClient.subscribe(`/topic/judge-results/${data.submissionId}`, (message) => {
+    	                    const submission = JSON.parse(message.body);
+    	                    displayResults(submission);
+    	                    runBtn.disabled = false;
+    	                    runBtn.innerHTML = 'Run Code';
+    	                });
+    	            });
+    	        } else {
+    	            throw new Error("Did not receive submissionId from server.");
+    	        }
+    	    })
+    	    .catch(error => {
+    	        console.error("Error initiating run:", error);
+    	        resultsWrapper.innerHTML = `<div class="blc-results-panel error"><h4>Error starting the run. Please try again.</h4></div>`;
+    	        runBtn.disabled = false;
+    	        runBtn.textContent = 'Run Code';
+    	    });
+    	}
+
+    	
+       function displayResults(submission) {
+           let html = '';
+           const status = (submission.resultStatus || "").toUpperCase().trim();
+           const testCases = submission.testCaseResults || [];
+
+           if (status === "COMPILATION_ERROR") {
+               html = `
+                 <div class="blc-results-panel error">
+                   <h4>Compilation Error</h4>
+                   <pre style="white-space: pre-wrap;">${submission.compileError || 'No error details available'}</pre>
+                 </div>`;
+           } else {
+               // Build detailed but concise test case results
+               let testCasesHtml = testCases.map((testCase) => {
+                   const isPassed = testCase.status === "Accepted";
+                   
+                   if (isPassed) {
+                       // Simple, single-line view for passed cases
+                       return `
+                         <div class="test-case-result simple passed">
+                           <span>Test Case ${testCase.testCaseNumber}: ✓ Accepted</span>
+                         </div>`;
+                   } else {
+                       // Build details for failed cases
+                       let detailsHtml = '';
+                       if (testCase.errorDetails) {
+                           // If there's a runtime error, show only that
+                           detailsHtml = `
+                             <div class="io-row">
+                               <span class="io-label">Error:</span>
+                               <pre class="wrong-output">${testCase.errorDetails}</pre>
+                             </div>`;
+                       } else {
+                           // Otherwise, it's a wrong answer
+                           detailsHtml = `
+                             <div class="io-row">
+                               <span class="io-label">Expected:</span>
+                               <pre>${testCase.expectedOutput || 'N/A'}</pre>
+                             </div>
+                             <div class="io-row">
+                               <span class="io-label">Your Output:</span>
+                               <pre class="wrong-output">${testCase.actualOutput || 'N/A'}</pre>
+                             </div>`;
+                       }
+
+                       return `
+                         <div class="test-case-result failed">
+                           <div class="test-case-header">
+                             <span>Test Case ${testCase.testCaseNumber}: ✗ ${testCase.status || 'Failed'}</span>
+                           </div>
+                           <div class="test-case-details condensed">
+                             ${detailsHtml}
+                           </div>
+                         </div>`;
+                   }
+               }).join('');
+
+               // Calculate summary
+               const passedCount = submission.passedCases;
+               const totalCount = testCases.length;
+
+               html = `
+                 <div class="blc-results-panel ${status === "ACCEPTED" ? 'success' : 'error'}">
+                   <h4>${status === "ACCEPTED" ? 'All Test Cases Passed' : 'Test Results'}</h4>
+                   <div class="test-summary">
+                     Passed ${passedCount} out of ${totalCount} test cases
+                   </div>
+                   <div class="test-cases-container">
+                     ${testCasesHtml}
+                   </div>
+                 </div>`;
+           }
+
+           resultsWrapper.innerHTML = html;
+       }
+      	
+   	 function submitAndExit() {
+   		    const csrfToken = document.querySelector("meta[name='_csrf']").getAttribute("content");
+   		    const csrfHeader = document.querySelector("meta[name='_csrf_header']").getAttribute("content");
+   		    const data = {
+   		        questionId: currentQuestionId,
+   		        code: editor.getValue(),
+   		        language: savedLanguage
+   		    };
+   		    console.log("Submitting final code and exiting...");
+
+   		    // This is the corrected URL
+   		    const exitUrl = `/student/api/exam/${examId}/exit`;
+
+   		    return fetch(exitUrl, {
+   		        method: 'POST',
+   		        headers: { 'Content-Type': 'application/json', [csrfHeader]: csrfToken },
+   		        body: JSON.stringify(data)
+   		    });
+   		}
+    	 
+        
+
+     // --- 4. INITIAL PAGE SETUP ---
+     // This new version handles all languages correctly.
+     if (savedCode.trim() === '') {
+         // If the saved code is empty, we create a placeholder based on the language.
+         let placeholder = '';
+         if (savedLanguage === 'java') {
+             placeholder = "// IMPORTANT: Your public class MUST be named 'Solution'.\n" +
+                           "// The 'Solution' class must contain the public static void main(String[] args) method.\n\n";
+         } else if (savedLanguage === 'cpp') {
+             placeholder = "// Write Your Code Here";
+         } else if (savedLanguage === 'python') {
+             placeholder = "# Write Your Code Here";
+         }
+         editor.setValue(placeholder);
+     } else {
+         // If there is saved code, just load it.
+         editor.setValue(savedCode);
+     }
+     
+     
+        // This syncs CodeMirror to the textarea so the form submission works
+        editor.on('change', () => { editor.save(); });
+        setTimeout(() => editor.refresh(), 100);
+
+        
+        // --- 5. EVENT LISTENERS ---
+
+
+if(runBtn) {
+    runBtn.addEventListener('click', initiateRun);
+}
+
+if(exitBtn) {
+    exitBtn.addEventListener('click', () => {
+        if(confirm('Are you sure you want to save and exit? This will be your final submission.')) {
+            exitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Exiting...';
+            submitAndExit().then(response => {
+                if (response.ok) {
+                    window.location.href = /*[[@{/student/exam/completed}]]*/ '/student/exam/completed';
+                } else {
+                    alert("Error: Could not exit the exam.");
+                    exitBtn.innerHTML = 'Save & Exit';
+                }
+            }).catch(err => {
+                alert("Network error. Could not exit.");
+                exitBtn.innerHTML = 'Save & Exit';
+            });
+        }
+    });
+}
+
+        
+// Add listeners to the question tabs (Q1, Q2...)
+questionTabs.forEach(tab => {
+    tab.addEventListener('click', function(event) {
+        if (this.classList.contains('active')) {
+            return; // Do nothing if clicking the active tab
+        }
+        event.preventDefault(); // Stop the link from navigating immediately
+        
+        console.log("Switching question, saving progress first...");
+        
+        // Call our save function and WAIT for it to finish
+        saveCodeProgress()
+            .then(response => {
+                if (response.ok) {
+                    // ONCE the save is successful, navigate to the new question page
+                    window.location.href = this.href;
+                } else {
+                    alert("Error: Could not save your progress. Please try again before switching.");
+                }
+            })
+            .catch(error => {
+                console.error("Network error:", error);
+                alert("A network error occurred while saving. Please check your connection.");
+            });
+    });
+});
+
+      
+     // This new function goes right after your saveCodeProgress function
+
+  
+        
+        
+        
+
+     // --- TIMER LOGIC (Corrected) ---
+        if (timerDisplay && examEndTimeString) {
+            const endTime = new Date(examEndTimeString).getTime();
+
+            const timerInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = endTime - now;
+
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.textContent = "Time's Up!";
+                    alert("Time is up! Your work is being submitted automatically.");
+                    
+                    // NEW: Call our modern API function to exit the exam
+                    submitAndExit().then(() => {
+                        // After the submission is complete, redirect to the dashboard
+                        window.location.href = /*[[@{/student/exam/completed}]]*/ '/student/exam/completed';
+                    });
+                    
+                    return; // Stop the timer
+                }
+                
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            }, 1000);
+        }
+
+        // --- 6. ANTI-CHEATING: Disable Copy/Paste/Drag ---
+        
+         // Disable Right-Click on the whole page
+        document.addEventListener('contextmenu', event => event.preventDefault());
+            
+        // Disable F12 key to prevent developer tools
+        document.addEventListener('keydown', function (e) {
+            if (e.keyCode === 123) { // 123 is the key code for F12
+                e.preventDefault();
+                alert("Developer tools are disabled during the exam.");
+            }
+        });
+        
+
+        
+        // --- FINAL, ROBUST: Anti-Cheating - Exit on All Scenarios ---
+
+           let hasExited = false; // A single flag to ensure this runs only once.
+           let isWindowResized = false; // A new flag to track if the window has been resized.
+
+           // This is our one "smart" function that handles all exit logic.
+           function handleExitIntent() {
+               if (hasExited) {
+                   return;
+               }
+
+               setTimeout(function() {
+                   // This is the NEW, more powerful condition:
+                   // The exam will end if the window loses focus AND
+                   // EITHER the tab is hidden OR the window has been resized.
+                   if (!document.hasFocus() && (document.hidden || isWindowResized)) {
+                       
+                       hasExited = true; // Set the flag immediately.
+                       
+                       console.log("User has left the exam window. Submitting automatically.");
+                       
+                       submitAndExit().then(() => {
+                           // After the submission is sent, we can optionally redirect the main window
+                           // if it's still accessible.
+                           alert("Your exam has been submitted because you left the exam window.");
+                           // Redirect the original window if possible
+                           if(window.opener) {
+                               window.opener.location.href = /*[[@{/student/exam/completed}]]*/ '/student/exam/completed';
+                           }
+                           window.close(); // Attempt to close the exam window
+                       });
+                   }
+               }, 200);
+           }
+           window.addEventListener('resize', function() {
+               isWindowResized = true;
+           });
+           // We attach our one smart function to BOTH events for maximum reliability.
+           window.addEventListener('blur', handleExitIntent);
+           document.addEventListener('visibilitychange', handleExitIntent);
+   
+       
+    
+       editor.on('copy', function(cm, event) {
+            event.preventDefault();
+            alert("Copying code from the editor is disabled during the exam.");
+        });
+
+        editor.on('cut', function(cm, event) {
+            event.preventDefault();
+            alert("Cutting code from the editor is disabled during the exam.");
+        });
+        
+        editor.on('paste', function(cm, event) {
+            event.preventDefault();
+            alert("Pasting code into the editor is disabled during the exam.");
+        }); 
+
+        editor.on('dragstart', function(cm, event) {
+            event.preventDefault();
+        });
+    };
+
+    
+/*]]>*/
+</script>
+
+	</section>
+</body>
+</html>

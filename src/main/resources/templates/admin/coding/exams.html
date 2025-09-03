@@ -1,0 +1,103 @@
+<!-- templates/admin/coding/exams.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+
+<head>
+<title>Coding Exams</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<div class="full_width">
+			<div class="content_width">
+
+				<h2 class="cex-heading">Manage Coding Exams</h2>
+
+				<div class="cex-form-box">
+					<form th:action="@{/admin/coding/exam}" method="post">
+						<div class="cex-form-group">
+							<label for="title">Exam Title</label> <input type="text"
+								id="title" name="title" required />
+						</div>
+						<div class="cex-form-group">
+							<label for="description">Description</label> <input type="text"
+								id="description" name="description" required />
+						</div>
+						<div class="cex-form-group">
+							<label for="status">Status</label> <select id="status"
+								name="status">
+								<option value="Open">Open</option>
+								<option value="Closed">Closed</option>
+							</select>
+
+						</div>
+						<button type="submit" class="cex-btn">Create Exam</button>
+					</form>
+				</div>
+
+				<div class="cex-table-box">
+					<h3>All Exams</h3>
+					<table class="cex-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Description</th>
+            <th>Created</th>
+            <th>Actions</th> </tr>
+    </thead>
+    <tbody>
+        <tr th:each="exam : ${exams}">
+            <td data-label="ID" th:text="${exam.id}">1</td>
+            <td data-label="Title" th:text="${exam.title}">Sample Exam</td>
+            <td data-label="Status" th:text="${exam.status}">Open</td>
+            <td data-label="Description" th:text="${exam.description}">Description</td>
+            <td data-label="Created"
+                th:text="${#temporals.format(exam.createdDate, 'dd-MM-yyyy')}">Date</td>
+
+            <td data-label="Actions">
+                <div class="cex-action-group">
+                    <a th:href="@{'/admin/coding/exam/' + ${exam.id} + '/questions'}"
+                       class="cex-action-btn add-q">Add Question</a>
+                    
+                    <a th:href="@{'/admin/coding/exam/edit/' + ${exam.id}}"
+                       class="cex-action-btn edit">Edit</a>
+                       
+                    <form th:action="@{'/admin/coding/exam/delete/' + ${exam.id}}" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this exam and all its questions?');">
+                        <button type="submit" class="cex-action-btn delete">Delete</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<!-- Pagination Controls -->
+<div class="cex-pagination" th:if="${totalPages > 1}">
+    <!-- Previous Button -->
+    <a th:href="${currentPage > 0} ? @{/admin/coding/exams(page=${currentPage - 1})} : '#'"
+       th:classappend="${currentPage == 0} ? 'disabled' : ''">
+       &laquo; Previous
+    </a>
+
+    <!-- Page Numbers -->
+    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <a th:href="@{/admin/coding/exams(page=${i})}"
+           th:classappend="${currentPage == i} ? 'active' : ''"
+           th:text="${i + 1}">1</a>
+    </span>
+
+    <!-- Next Button -->
+    <a th:href="${currentPage < totalPages - 1} ? @{/admin/coding/exams(page=${currentPage + 1})} : '#'"
+       th:classappend="${currentPage == totalPages - 1} ? 'disabled' : ''">
+       Next &raquo;
+    </a>
+</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+</body>
+
+</html>

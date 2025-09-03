@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Manage Alumni</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section class="alumni-management-section full_width">
+			<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+			<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+
+			<div class="alumni-management-container content_width">
+				<!-- Left: Add Alumni Form -->
+				<div class="alumni-form-panel">
+					<h2>Add Alumni Spotlight</h2>
+					<form th:action="@{/admin/saveAlumni}" method="post"
+						enctype="multipart/form-data">
+						<div class="alumni-form-group">
+							<label>Name</label> <input type="text" name="name" required />
+						</div>
+
+						<div class="alumni-form-group">
+							<label>Role</label> <input type="text" name="role" required />
+						</div>
+
+						<div class="alumni-form-group">
+							<label>Company</label> <input type="text" name="company" required />
+						</div>
+
+						<div class="alumni-form-group">
+							<label>Message</label>
+							<textarea name="message" rows="4" required></textarea>
+						</div>
+
+						<div class="alumni-form-group">
+							<label>Upload Image</label> <input type="file" name="imageFile"
+								class="input-file" accept="image/*" required />
+						</div>
+
+						<button type="submit" class="alumni-submit-btn">Add
+							Alumni</button>
+					</form>
+				</div>
+
+				<!-- Right: Existing Alumni List -->
+				<div class="alumni-list-panel">
+					<h2>Alumni List</h2>
+					<div th:if="${#lists.isEmpty(alumniList)}"
+						style="color: red; text-align: center;">No Alumni Available</div>
+					<div class="alumni-card-container">
+						<th:block th:each="alum : ${alumniList}">
+							<div class="alumni-card">
+								<div class="alumni-image">
+									<img th:src="@{'/blc/images/alumni/' + ${alum.image}}"
+										alt="Alumni Image" />
+								</div>
+								<div class="alumni-info">
+									<h3 th:text="${alum.name}">Alumni Name</h3>
+									<div class="alumni-actions">
+										<a th:href="@{'/admin/editAlumni/' + ${alum.id}}"
+											class="alumni-edit-btn">Edit</a>
+										<form th:action="@{'/admin/deleteAlumni/' + ${alum.id}}"
+											method="post" style="display: inline;">
+											<button type="submit" class="alumni-delete-btn">Delete</button>
+										</form>
+
+									</div>
+								</div>
+							</div>
+						</th:block>
+					</div>
+					<div class="alumni-pagination-controls"
+						th:if="${alumniPage.totalPages > 1}">
+						<a th:if="${alumniPage.hasPrevious()}"
+							th:href="@{'/admin/alumni?page=' + ${alumniPage.number - 1}}"
+							class="alumni-pagination-btn">Previous</a> <span
+							th:each="i : ${#numbers.sequence(
+		(alumniPage.number > 2 ? alumniPage.number - 2 : 0),
+		(alumniPage.totalPages < 5 ? alumniPage.totalPages - 1 :
+		(alumniPage.number + 2 < alumniPage.totalPages ? alumniPage.number + 2 : alumniPage.totalPages - 1))
+	)}">
+							<a th:href="@{'/admin/alumni?page=' + ${i}}"
+							th:classappend="${alumniPage.number == i} ? ' alumni-pagination-btn-active'"
+							class="alumni-pagination-btn" th:text="${i + 1}">1</a>
+						</span> <a th:if="${alumniPage.hasNext()}"
+							th:href="@{'/admin/alumni?page=' + ${alumniPage.number + 1}}"
+							class="alumni-pagination-btn">Next</a>
+					</div>
+				</div>
+
+
+			</div>
+		</section>
+	</section>
+</body>
+</html>

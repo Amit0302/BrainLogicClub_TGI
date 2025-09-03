@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<title th:text="'Manage Questions for ' + ${exam.title}">Manage
+	Questions</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<div class="full_width">
+			<div class="content_width">
+
+				<a th:href="@{/admin/coding/exams}" class="cq-back-link">&larr;
+					Back to Exams</a>
+				<h2 class="cq-heading" th:text="'Questions for: ' + ${exam.title}">Exam
+					Questions</h2>
+
+				<div class="cq-form-container">
+					<h3>Add New Question</h3>
+					<form
+						th:action="@{'/admin/coding/exam/' + ${exam.id} + '/question'}"
+						method="post" th:object="${newQuestion}" class="cq-form">
+
+						<div class="cq-form-group">
+							<label for="title" class="cq-form-label">Question Title</label> <input
+								type="text" th:field="*{title}" id="title" class="cq-form-input"
+								required />
+						</div>
+
+						<div class="cq-form-group">
+							<label for="objective" class="cq-form-label">Objective</label>
+							<textarea th:field="*{objective}" id="objective" rows="3"
+								class="cq-form-textarea" required></textarea>
+						</div>
+
+						<div class="cq-form-group">
+							<label for="task" class="cq-form-label">Task</label>
+							<textarea th:field="*{task}" id="task" rows="4"
+								class="cq-form-textarea" required></textarea>
+						</div>
+
+						<div class="cq-grid-2-col">
+							<div class="cq-form-group">
+								<label for="inputFormat" class="cq-form-label">Input
+									Format</label>
+								<textarea th:field="*{inputFormat}" id="inputFormat" rows="3"
+									class="cq-form-textarea"></textarea>
+							</div>
+							<div class="cq-form-group">
+								<label for="outputFormat" class="cq-form-label">Output
+									Format</label>
+								<textarea th:field="*{outputFormat}" id="outputFormat" rows="3"
+									class="cq-form-textarea"></textarea>
+							</div>
+						</div>
+
+						<div class="cq-form-group">
+							<label for="constraints" class="cq-form-label">Constraints</label>
+							<textarea th:field="*{constraints}" id="constraints" rows="2"
+								class="cq-form-textarea"></textarea>
+						</div>
+
+						<div class="cq-form-group">
+							<label for="timeLimitSeconds" class="cq-form-label">Time
+								Limit (seconds)</label> <input type="number"
+								th:field="*{timeLimitSeconds}" id="timeLimitSeconds"
+								class="cq-form-input" min="1" max="10" value="2" />
+						</div>
+						<div class="cq-form-group">
+							<label for="duration" class="cq-form-label">Suggested
+								Duration (in minutes)</label> <input type="number"
+								th:field="*{suggestedDurationInMinutes}" id="duration"
+								class="cq-form-input" min="1" placeholder="e.g., 15" />
+						</div>
+
+						
+
+						<button type="submit" class="cq-btn" style="margin-top: 20px;">Add
+							This Question</button>
+					</form>
+				</div>
+
+				<div class="cq-list-container">
+					<h3 class="cq-list-heading">Existing Questions</h3>
+					<div th:if="${#lists.isEmpty(questions)}" class="cq-no-questions">
+						<p>No questions have been added to this exam yet.</p>
+					</div>
+					<div class="cq-card-grid" th:unless="${#lists.isEmpty(questions)}">
+						<div class="cq-card" th:each="q : ${questions}">
+							<div class="cq-card-header">
+								<h4 th:text="${q.title}">Question Title</h4>
+								<div class="cq-card-actions">
+									<a th:href="@{'/admin/coding/question/edit/' + ${q.id}}"
+										class="cq-action-btn edit">Edit</a>
+									<form th:action="@{'/admin/coding/question/delete/' + ${q.id}}"
+										method="post"
+										onsubmit="return confirm('Delete this question?');">
+										<button type="submit" class="cq-action-btn delete">Delete</button>
+									</form>
+								</div>
+							</div>
+							<div class="cq-card-body">
+								<p th:text="${q.objective}">Objective text...</p>
+							</div>
+							<div class="cq-card-footer">
+								<a
+									th:href="@{'/admin/coding/question/' + ${q.id} + '/testcases'}"
+									class="cq-btn manage-tc">Manage Test Cases</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</section>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>About</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+
+
+		<!-- image Section Starts Here  -->
+
+		<section class="cimage full_width">
+			<div class="cimage_container content_width">
+				<h1>About Us</h1>
+			</div>
+		</section>
+
+		<!-- image Section Ends Here  -->
+		<section class="mission full_width">
+			<div class="mission_container content_width">
+				<div class="mission_img box3">
+					<img th:src="@{images/about_us_Logo.png}" alt="">
+				</div>
+				<div class="mission_desc box3">
+					<h3>~~ Our Mission ~~</h3>
+					<h4>"Our mission is to empower students with strong logical
+						thinking skills, enhance their coding capabilities, and provide a
+						platform for collaboration and knowledge exchange."</h4>
+					<div class="list">
+						<div class="line">
+							<i class="fa-solid fa-circle-check" style="color: #5e2fe9;"></i>
+							<p>Brain Logic: Cultivating logic, empowering coders, and
+								fostering innovation in every student.</p>
+						</div>
+
+						<div class="line">
+							<i class="fa-solid fa-circle-check" style="color: #d98320;"></i>
+							<p>Code debugging, events, and tips — Brain Logic: Your
+								gateway to the coding frontier.</p>
+						</div>
+						<div class="line">
+							<i class="fa-solid fa-circle-check" style="color: #50f024;"></i>
+							<p>Logic builders, code enthusiasts: Join Brain Logic for
+								innovation, collaboration, and coding excellence.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+
+		<section class="yt full_width">
+			<h3>Brain Logic Club Intro</h3>
+			<div class="yt_container content_width">
+				<div class="yt_video_wrapper">
+					<iframe
+						src="https://www.youtube.com/embed/wAOUcoh32ME?si=w4HrfHa2HSRDRThJ"
+						title="YouTube video player" frameborder="0"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+				</div>
+			</div>
+		</section>
+
+
+	</section>
+</body>
+</html>

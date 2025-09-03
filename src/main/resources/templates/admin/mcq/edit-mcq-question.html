@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title>Admin - Edit Question</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Note: Reusing the same CSS classes from the manage-exams page -->
+    <style>
+        .mcq-admin-container { padding: 2rem; background-color: #161a25; color: #f0f0f0; font-family: 'Segoe UI', sans-serif; }
+        .mcq-form-card, .mcq-list-card { background-color: #212534; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid #3a3f51; }
+        .mcq-card-header { font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; color: #fff; border-bottom: 1px solid #3a3f51; padding-bottom: 1rem; }
+        .mcq-card-subheader { font-size: 1.1rem; color: #a0a8c4; margin-bottom: 1.5rem; }
+        .mcq-form-group { margin-bottom: 1.5rem; }
+        .mcq-form-label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #a0a8c4; }
+        .mcq-form-input, .mcq-form-textarea { width: 100%; background-color: #161a25; border: 1px solid #3a3f51; border-radius: 8px; padding: 0.75rem 1rem; color: #f0f0f0; font-size: 1rem; transition: all 0.3s; }
+        .mcq-form-input:focus, .mcq-form-textarea:focus { outline: none; border-color: #4a69bd; box-shadow: 0 0 0 3px rgba(74,105,189,0.3); }
+        .mcq-submit-btn { background-color: #4a69bd; color: #fff; border: none; border-radius: 8px; padding: 0.75rem 2rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 0.3s; }
+        .mcq-submit-btn:hover { background-color: #5d82d1; }
+        .mcq-action-btn { padding: 0.4rem 0.8rem; border: none; border-radius: 6px; color: #fff; cursor: pointer; font-weight: 500; text-decoration: none; display: inline-block; }
+        @media (max-width: 768px) {
+            .mcq-admin-container { padding: 1rem; }
+            .mcq-form-card, .mcq-list-card { padding: 1.5rem; }
+            .mcq-card-header { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+<section id="mainContent" th:fragment="mainContent" class="mcq-admin-container">
+
+    <div class="mcq-form-card">
+        <div class="mcq-card-header">Edit Question</div>
+        <div class="mcq-card-subheader" th:text="'For Exam: ' + ${exam.title}">For Exam: Java Fundamentals</div>
+        
+        <form th:action="@{/admin/mcq/question/{questionId}/update(questionId=${question.id})}" th:object="${question}" method="post">
+            
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mcq-form-group">
+                <label for="questionText" class="mcq-form-label">Question</label>
+                <textarea id="questionText" th:field="*{questionText}" class="mcq-form-textarea" rows="3" required></textarea>
+            </div>
+            
+            <div class="mcq-form-group">
+                <label for="optionA" class="mcq-form-label">Option A</label>
+                <input type="text" id="optionA" th:field="*{optionA}" class="mcq-form-input" required>
+            </div>
+            <div class="mcq-form-group">
+                <label for="optionB" class="mcq-form-label">Option B</label>
+                <input type="text" id="optionB" th:field="*{optionB}" class="mcq-form-input" required>
+            </div>
+            <div class="mcq-form-group">
+                <label for="optionC" class="mcq-form-label">Option C</label>
+                <input type="text" id="optionC" th:field="*{optionC}" class="mcq-form-input" required>
+            </div>
+            <div class="mcq-form-group">
+                <label for="optionD" class="mcq-form-label">Option D</label>
+                <input type="text" id="optionD" th:field="*{optionD}" class="mcq-form-input" required>
+            </div>
+            
+            <div class="mcq-form-group">
+                <label for="correctAnswer" class="mcq-form-label">Correct Answer</label>
+                <select id="correctAnswer" th:field="*{correctAnswer}" class="mcq-form-input" required>
+                    <option value="">-- Select Correct Option --</option>
+                    <option value="A">Option A</option>
+                    <option value="B">Option B</option>
+                    <option value="C">Option C</option>
+                    <option value="D">Option D</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="mcq-submit-btn">Update Question</button>
+             <a th:href="@{/admin/mcq/exam/{examId}/manage-questions(examId=${exam.id})}" class="mcq-action-btn" style="background-color: #5a6178; margin-left: 1rem;">Cancel</a>
+        </form>
+    </div>
+
+</section>
+</body>
+</html>

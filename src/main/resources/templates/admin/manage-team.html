@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Manage Team</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section class="team-management-section full_width">
+			<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+			<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+			<div class="team-management-container content_width">
+				<!-- Left: Add Team Member Form -->
+				<div class="team-form-panel">
+					<h2>Add Team Member</h2>
+					<form th:action="@{/admin/saveTeam}" method="post"
+						enctype="multipart/form-data" class="team-form">
+
+						<div class="team-form-group">
+							<label>Name</label> <input type="text" name="name" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Academic Info</label> <input type="text"
+								name="academicInfo" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Role</label> <input type="text" name="role" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Upload Image</label> <input type="file" class="input-file"
+								name="imageFile" accept="image/*" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>LinkedIn</label> <input type="text" name="linkedin"
+								required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Instagram</label> <input type="text" name="instagram"
+								required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Facebook</label> <input type="text" name="facebook"
+								required />
+						</div>
+
+						<div class="team-form-group">
+							<label>Twitter</label> <input type="text" name="twitter" required />
+						</div>
+
+						<div class="team-form-group">
+							<label>WhatsApp</label> <input type="text" name="watsapp"
+								required />
+						</div>
+
+						<button type="submit" class="team-submit-btn">Add Member</button>
+					</form>
+				</div>
+
+				<!-- Right: Existing Members -->
+				<div class="team-list-panel-2">
+					<h2>Team Members</h2>
+					<h2 th:if="${#lists.isEmpty(teamList)}" style="color: red;">No
+						Details Available</h2>
+
+					<div class="team-member-list">
+						<th:block th:each="member : ${teamList}">
+							<div class="team-card-2">
+								<div class="team-img-2">
+									<img th:src="@{'/blc/images/team/' + ${member.image}}"
+										alt="Team Member" />
+								</div>
+								<div class="team-details-2">
+									<p class="team-name-2" th:text="${member.name}">Name</p>
+									<div class="team-card-actions-2">
+										<a th:href="@{'/admin/editTeamPage/' + ${member.id}}"
+											class="team-edit-btn-2">Edit</a> <a
+											th:href="@{'/admin/deleteTeam/' + ${member.id}}"
+											class="team-delete-btn-2">Delete</a>
+									</div>
+								</div>
+							</div>
+						</th:block>
+					</div>
+				</div>
+
+
+			</div>
+		</section>
+
+	</section>
+</body>
+</html>

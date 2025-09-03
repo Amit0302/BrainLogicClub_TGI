@@ -1,0 +1,24 @@
+# Compiled output from the build process
+/target/
+/bin/
+
+# IDE-specific files (STS/Eclipse)
+.classpath
+.project
+.settings/
+
+# Generated binaries and archives
+*.jar
+*.tar
+
+# Log files
+*.log
+
+# Local user data folder you created
+/blc/
+
+# Other system files
+.DS_Store
+
+# Ignore the local properties file with secrets
+/src/main/resources/application.properties

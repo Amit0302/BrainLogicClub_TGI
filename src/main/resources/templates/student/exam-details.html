@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title th:text="${exam.title} + ' - Results'">Exam Results</title>
+    
+    <!-- This is the complete and corrected style block -->
+    <style>
+       
+    </style>
+</head>
+<body>
+<section th:fragment="mainContent" id="mainContent">
+    <div class="exam-details-page">
+        <div class="full_width">
+            <div class="content_width">
+
+                <!-- Page Header -->
+                <a th:href="@{/student/attended-exams}" class="details-back-link">&larr; Back to Attended Exam List</a>
+                <h1 class="details-main-title" th:text="${exam.title}">Exam Title</h1>
+                <p class="details-sub-title">Here is a summary of your performance.</p>
+
+                <!-- Summary Card -->
+                <div class="summary-card">
+                    <div class="summary-item">
+                        <span class="summary-label">Final Score</span>
+                        <span class="summary-value score" th:text="${totalMarksObtained} + ' / ' + ${totalPossibleMarks}">80 / 100</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Questions Attempted</span>
+                        <span class="summary-value" th:text="${#lists.size(submissions)}">2</span>
+                    </div>
+                </div>
+
+                <!-- Submissions Section -->
+                <h2 class="submissions-heading">Your Submissions</h2>
+                <div class="submissions-grid">
+                    <!-- The HTML part still loops through the 'submissions' object -->
+                    <div class="submission-card" th:each="sub : ${submissions}">
+                        <div class="submission-card-header">
+                            <h3 th:text="${sub.question.title}">Question Title</h3>
+                            <span class="submission-status" th:text="${sub.resultStatus}">ACCEPTED</span>
+                        </div>
+                        <div class="submission-card-stats">
+                            <span><i class="fa-solid fa-star"></i> Marks: <strong th:text="${sub.marksObtained} + ' / ' + (${sub.totalCases} * 10)">30 / 30</strong></span>
+                            <span><i class="fa-solid fa-check-double"></i> Passed: <strong th:text="${sub.passedCases} + ' / ' + ${sub.totalCases}">3 / 3</strong></span>
+                        </div>
+                        
+                        <div class="submission-card-code">
+                            <h4>Your Submitted Code (<span th:text="${#strings.capitalize(sub.language.replace('pp','++'))}"></span>)</h4>
+                           
+                            <textarea class="blc-code-viewer" 
+                                      readonly 
+                                      th:id="'code-display-' + ${sub.id}" 
+                                      th:text="${sub.code}">
+                            </textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="leaderboard-card" th:if="${leaderboard != null and not #lists.isEmpty(leaderboard)}">
+                    <h2 class="leaderboard-heading">Top 10 Leaderboard</h2>
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Name</th>
+                                <th>Registration No.</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                           <tr th:each="entry, iterStat : ${leaderboard}">
+    <td class="leaderboard-rank" th:text="${iterStat.count}">1</td>
+    <td th:text="${entry.studentName}">Student Name</td>
+    <td th:text="${entry.regNo}">REG12345</td>
+    <td class="leaderboard-score" th:text="${entry.totalMarks}">100</td>
+</tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CORRECTED: The JavaScript is now much simpler and more robust -->
+    <script th:inline="javascript">
+    /*<![CDATA[*/
+        // This script dynamically adjusts the height of each code viewer
+        // to fit its content, up to the max-height defined in the CSS.
+        document.addEventListener('DOMContentLoaded', function () {
+            const textareas = document.querySelectorAll('.blc-code-viewer');
+            textareas.forEach(textarea => {
+                // Set initial height
+                textarea.style.height = 'auto'; // Reset height
+                textarea.style.height = textarea.scrollHeight + 'px';
+                
+                textarea.addEventListener('wheel', function(event) {
+                    event.stopPropagation();
+                });
+            });
+        });
+    /*]]>*/
+    </script>
+</section>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title>Attended Exams</title>
+</head>
+<body>
+<section th:fragment="mainContent" id="mainContent">
+    <div class="student-exam-list-page"> <!-- Reusing the same wrapper class for consistent styling -->
+        <div class="full_width">
+            <div class="content_width">
+
+                <h2 class="exam-list-heading">Attended Exams History</h2>
+                <p class="exam-list-subheading">Review your performance in past exams.</p>
+
+                <!-- This block will only show if there ARE attended exams -->
+                <th:block th:unless="${#lists.isEmpty(attendedExams)}">
+                    <div class="exam-card-grid">
+                        <!-- Loop through each attended exam for the current page -->
+                        <div class="exam-card" th:each="exam : ${attendedExams}">
+                            <!-- We can reuse the card structure from the main exam list -->
+                             <div class="exam-card-header">
+                               
+                                <h3 class="exam-card-title" th:text="${exam.title}">Exam Title</h3>
+                            </div>
+                            <div class="exam-card-body">
+                                <p class="exam-card-description" th:text="${exam.description}">Exam description goes here.</p>
+                            </div>
+                            <div class="exam-card-footer">
+                                <div class="exam-status-closed">Attended</div>
+                                <div>
+                                     <a th:href="@{'/student/exam/' + ${exam.id} + '/details'}" class="see-details-btn">See Details &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </th:block>
+                
+                <!-- This block will only show if the student has not attended any exams yet -->
+                <div th:if="${#lists.isEmpty(attendedExams)}" class="no-exams-message">
+                    <p>You have not attended any exams yet.</p>
+                </div>
+
+                <!-- NEW: Pagination Controls -->
+                <nav th:if="${examPage.totalPages > 1}" class="pagination-nav" aria-label="Page navigation">
+                    <ul class="pagination">
+                        <!-- Previous Page Link -->
+                        <li class="page-item" th:classappend="${examPage.first ? 'disabled' : ''}">
+                            <a class="page-link" th:href="@{/student/attended-exams(page=${currentPage - 1})}">Previous</a>
+                        </li>
+
+                        <!-- Numbered Page Links -->
+                        <li class="page-item" th:each="i : ${pageNumbers}" th:classappend="${i == currentPage ? 'active' : ''}">
+                            <a class="page-link" th:href="@{/student/attended-exams(page=${i})}" th:text="${i + 1}">1</a>
+                        </li>
+
+                        <!-- Next Page Link -->
+                        <li class="page-item" th:classappend="${examPage.last ? 'disabled' : ''}">
+                            <a class="page-link" th:href="@{/student/attended-exams(page=${currentPage + 1})}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

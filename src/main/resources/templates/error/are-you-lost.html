@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base2 :: Layout2(~{::title}, ~{::#mainContent2})}">
+<head>
+    <title>Are you lost?</title>
+</head>
+<body>
+<section th:fragment="mainContent2" id="mainContent2">
+    <div class="blc-lost-page-wrapper">
+        <div class="blc-lost-container">
+            <div class="blc-lost-text-content">
+                <h1 class="blc-lost-title">Woops! Lost in BrainLogic?</h1>
+                <p class="blc-lost-message">
+                    It seems you've tried to access a page that is no longer available or you don't have permission to view. Let's get you back on track.
+                </p>
+                <a th:href="@{/}" class="blc-lost-button">Back to Home</a>
+            </div>
+            <div class="blc-lost-image-content">
+                <!-- A royalty-free image similar to your example -->
+                <img th:src="@{/images/lost404.png}" alt="Illustration of a person looking at a map">
+            </div>
+        </div>
+    </div>
+ <script>
+        window.onload = function() {
+            // Check if this window was opened by another window
+            if (window.opener) {
+                // Tell the original window to navigate to this same "Thank You" page URL
+                window.opener.location.href = window.location.href;
+                
+                // Close this current popup window
+                window.close();
+            }
+        };
+    </script>
+</section>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<title>Edit Student</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section id="edit-student-section" class="full_width">
+			<div class="edit-student-container content_width">
+				<h1>Edit Student Details</h1>
+				<div th:if="${successMsg}" th:text="${successMsg}" class="logoutS"></div>
+				<div th:if="${errorMsg}" th:text="${errorMsg}" class="invEP"></div>
+				<form method="post" th:action="@{/admin/updateStudentProcess}"
+					enctype="multipart/form-data" class="edit-student-form">
+
+					<input type="hidden" th:value="${student.id}" name="id">
+
+					<div class="edit-student-field">
+						<label>Name</label> <input type="text" name="name"
+							th:value="${student.name}" required>
+					</div>
+
+					<div class="edit-student-field">
+						<label>Email</label> <input type="email" name="email"
+							th:value="${student.email}" required>
+					</div>
+
+					<div class="edit-student-field">
+						<label>College Email</label> <input type="email"
+							name="collegeEmail" th:value="${student.collegeEmail}" required>
+					</div>
+
+					<div class="edit-student-field">
+						<label>Registration Number</label> <input type="text"
+							name="registrationNumber"
+							th:value="${student.registrationNumber}" required>
+					</div>
+
+					<div class="edit-student-field">
+						<label>Academic Year</label> <select name="academicYear" required>
+							<option value="" disabled>Select Academic Year</option>
+							<th:block th:each="year : ${academicYears}">
+								<option th:value="${year.year}" th:text="${year.year}"
+									th:selected="${student.academicYear == year.year}"></option>
+							</th:block>
+						</select>
+					</div>
+
+
+					<div class="edit-student-field">
+						<label>Branch & Section</label> <select name="branchAndSection"
+							required>
+							<option value="" disabled>Select Branch & Section</option>
+							<option th:selected="${student.branchAndSection == 'CSE A'}">CSE
+								A</option>
+							<option th:selected="${student.branchAndSection == 'CSE B'}">CSE
+								B</option>
+							<option th:selected="${student.branchAndSection == 'CSE C'}">CSE
+								C</option>
+							<option th:selected="${student.branchAndSection == 'CST A'}">CST
+								A</option>
+							<option th:selected="${student.branchAndSection == 'CST B'}">CST
+								B</option>
+							<option th:selected="${student.branchAndSection == 'CS-IT'}">CS-IT</option>
+							<option th:selected="${student.branchAndSection == 'CS-AIML'}">CS-AIML</option>
+							<option th:selected="${student.branchAndSection == 'MCA'}">MCA</option>
+							<option th:selected="${student.branchAndSection == 'Other'}">Other</option>
+						</select>
+					</div>
+
+
+					<div class="edit-student-field">
+						<label>Current Year</label> <select name="currentYear" required>
+							<option value="" disabled>Select Current Year</option>
+							<option value="First Year"
+								th:selected="${student.currentYear == 'First Year'}">First
+								Year</option>
+							<option value="Second Year"
+								th:selected="${student.currentYear == 'Second Year'}">Second
+								Year</option>
+							<option value="Third Year"
+								th:selected="${student.currentYear == 'Third Year'}">Third
+								Year</option>
+							<option value="Final Year"
+								th:selected="${student.currentYear == 'Final Year'}">Final
+								Year</option>
+						</select>
+					</div>
+
+
+					<div class="edit-student-field">
+						<label>Contact Number</label> <input type="text"
+							name="contactNumber" th:value="${student.contactNumber}" required>
+					</div>
+
+					<div class="edit-student-field">
+						<label>WhatsApp Number</label> <input type="text"
+							name="whatsappNumber" th:value="${student.whatsappNumber}"
+							required>
+					</div>
+
+					<div class="edit-student-field">
+						<label>Profile Image</label> <input type="file" name="image"
+							accept=".jpg,.jpeg,.png">
+						<!-- Optionally show current image -->
+						<div class="edit-student-img-preview">
+							<img
+								th:src="@{'/blc/images/profile_image/' + ${student.profileImage}}"
+								alt="Profile" width="100">
+						</div>
+					</div>
+
+					<div class="edit-student-field">
+						<label>Bio</label>
+						<textarea name="bio" rows="4" required th:text="${student.bio}"></textarea>
+					</div>
+
+
+
+					<div class="edit-student-field">
+						<label>Role</label> <input type="text" name="role"
+							th:value="${student.role}" required>
+					</div>
+
+					<div class="edit-student-actions">
+						<button type="submit" class="edit-student-submit">Update</button>
+						<a th:href="@{/admin/students}" class="edit-student-cancel">Back</a>
+					</div>
+				</form>
+			</div>
+		</section>
+	</section>
+</body>
+</html>

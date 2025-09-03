@@ -1,0 +1,60 @@
+# ===============================================
+# Brain Logic Club - Main Application Properties (Template)
+# ===============================================
+# INSTRUCTIONS: Before running, rename this file to "application.properties"
+# and fill in your own secret values below.
+# ===============================================
+
+spring.application.name=BrainLogicClub_TGI
+
+# --- Database Configuration ---
+# Enter the connection details for your MySQL database.
+# For local development, this might be "localhost". For production, it will be the server IP.
+spring.datasource.url=
+spring.datasource.username=
+spring.datasource.password=
+
+# --- JPA & Hibernate Settings ---
+# 'update' is good for development. For production, 'validate' or 'none' is often used.
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+
+# --- Server Port ---
+# The port the main web application will run on.
+server.port=1111
+
+# --- Email Account Credentials (Secrets) ---
+# Enter the credentials for the email accounts used to send notifications.
+app.mail.thankyou.username=
+app.mail.thankyou.password=
+
+app.mail.support.username=
+app.mail.support.password=
+
+# --- File Storage Configuration ---
+# The absolute path to the folder where user-uploaded files will be stored.
+# Example for Windows local dev: D:/blc_uploads
+# Example for a Linux server: /opt/blc/uploads
+file.upload-dir=
+# The resource handler path for serving files. Must start with "file:/"
+# Example for Windows local dev: file:/D:/blc_uploads/
+# Example for a Linux server: file:/opt/blc/uploads/
+file.resource-locations=
+
+# --- File Upload Limits ---
+spring.servlet.multipart.max-file-size=50MB
+spring.servlet.multipart.max-request-size=50MB
+
+# --- External API Keys (Secrets) ---
+# The API key for the Web3Forms contact form.
+web3forms.api.key=
+
+# --- Cross-Origin Resource Sharing (CORS) ---
+# The URL of the Judge Engine, required for API communication.
+# For local development: http://localhost:1010
+cors.allowed.origin=http://localhost:1010
+
+# --- Service URLs ---
+# The full URL for the code judging engine.
+# For local development: http://localhost:1010/api/v1/judge/execute
+judge.engine.url=http://localhost:1010/api/v1/judge/execute

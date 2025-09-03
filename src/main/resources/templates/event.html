@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Events</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+
+		<!-- image Section Starts Here  -->
+
+		<section class="cimage full_width">
+			<div class="cimage_container content_width">
+				<h1>Events</h1>
+			</div>
+		</section>
+
+		<!-- image Section Ends Here  -->
+
+		<!-- Event Section starts Here  -->
+
+		<section class="event full_width">
+			<h5 class="heading1">Events</h5>
+			<h3 class="heading2">Club Activities</h3>
+			<div class="event_container event_container2 content_width">
+
+				<!-- Search Form -->
+				<div class="event-search-container">
+					<form th:action="@{/event}" method="get" class="event-search-form">
+						<input type="text" name="det" th:value="${det}"
+							placeholder="Search by Title..." class="event-search-input">
+						<button type="submit" class="event-search-btn">Search</button>
+					</form>
+				</div>
+
+
+				<th:block th:each="event : ${events}">
+					<div class="event_box box4">
+						<img th:src="@{'/blc/images/event_head/' + ${event.headImage}}" th:alt="${event.title}">
+						<h3 th:text="${event.title}"></h3>
+						<p th:text="${event.smallDescription}"></p>
+						<a th:href="@{'/viewEvent/' + ${event.id}}"
+							class="view-details-btn"> View Details </a>
+					</div>
+				</th:block>
+
+
+
+			</div>
+			<div class="home-event-pagination-container"
+				th:if="${eventsPage.totalPages > 1}">
+				<!-- Previous button -->
+				<a th:if="${eventsPage.hasPrevious()}"
+					th:href="@{'/event?page=' + ${eventsPage.number - 1}}"
+					class="event-pagination-btn">Previous</a>
+
+				<!-- Dynamic page numbers logic -->
+				<span
+					th:each="i : ${#numbers.sequence(
+        (eventsPage.number > 2 ? eventsPage.number - 2 : 0),
+        (eventsPage.totalPages < 5 ? eventsPage.totalPages - 1 :
+        (eventsPage.number + 2 < eventsPage.totalPages ? eventsPage.number + 2 : eventsPage.totalPages - 1))
+    )}">
+					<a th:href="@{'/event?page=' + ${i}}"
+					th:classappend="${eventsPage.number == i} ? ' event-pagination-active'"
+					class="event-pagination-btn" th:text="${i + 1}">1</a>
+				</span>
+
+				<!-- Next button -->
+				<a th:if="${eventsPage.hasNext()}"
+					th:href="@{'/event?page=' + ${eventsPage.number + 1}}"
+					class="event-pagination-btn">Next</a>
+			</div>
+
+
+		</section>
+
+		<!-- Event Section Ends Here  -->
+	</section>
+</body>
+</html>

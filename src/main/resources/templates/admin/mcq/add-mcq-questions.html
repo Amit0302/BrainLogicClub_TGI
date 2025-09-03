@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<title>Admin - Add Questions</title>
+</head>
+<body>
+	<section id="mainContent" th:fragment="mainContent"
+		class="mcq-admin-container">
+
+		<div class="mcq-form-card">
+			<div class="mcq-card-header">Add Question</div>
+			<div class="mcq-card-subheader"
+				th:text="'For Exam: ' + ${exam.title}">For Exam: Java
+				Fundamentals</div>
+
+			<form
+				th:action="@{/admin/mcq/exam/{examId}/add-question(examId=${exam.id})}"
+				th:object="${newQuestion}" method="post">
+				<div class="mcq-form-group">
+					<label for="questionText" class="mcq-form-label">Question</label>
+					<textarea id="questionText" th:field="*{questionText}"
+						class="mcq-form-textarea" rows="3" required></textarea>
+				</div>
+
+				<div class="mcq-form-group">
+					<label for="optionA" class="mcq-form-label">Option A</label> <input
+						type="text" id="optionA" th:field="*{optionA}"
+						class="mcq-form-input" required>
+				</div>
+				<div class="mcq-form-group">
+					<label for="optionB" class="mcq-form-label">Option B</label> <input
+						type="text" id="optionB" th:field="*{optionB}"
+						class="mcq-form-input" required>
+				</div>
+				<div class="mcq-form-group">
+					<label for="optionC" class="mcq-form-label">Option C</label> <input
+						type="text" id="optionC" th:field="*{optionC}"
+						class="mcq-form-input" required>
+				</div>
+				<div class="mcq-form-group">
+					<label for="optionD" class="mcq-form-label">Option D</label> <input
+						type="text" id="optionD" th:field="*{optionD}"
+						class="mcq-form-input" required>
+				</div>
+
+				<div class="mcq-form-group">
+					<label for="correctAnswer" class="mcq-form-label">Correct
+						Answer</label> <select id="correctAnswer" th:field="*{correctAnswer}"
+						class="mcq-form-input" required>
+						<option value="">-- Select Correct Option --</option>
+						<option value="A">Option A</option>
+						<option value="B">Option B</option>
+						<option value="C">Option C</option>
+						<option value="D">Option D</option>
+					</select>
+				</div>
+
+				<button type="submit" class="mcq-submit-btn">Add Question</button>
+				<a th:href="@{/admin/mcq/manage-exams}" class="mcq-action-btn"
+					style="background-color: #5a6178; margin-left: 1rem;">Back to
+					Exams</a>
+			</form>
+		</div>
+
+		<div class="mcq-list-card">
+			<div class="mcq-card-header">Existing Questions</div>
+			<div class="mcq-table-wrapper">
+				<table class="mcq-exam-table">
+					<thead>
+						<tr>
+							<th>Question</th>
+							<th>Correct Answer</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="q : ${questionPage.content}">
+							<td th:text="${#strings.abbreviate(q.questionText, 80)}">This
+								is a long question text...</td>
+							<td th:text="${q.correctAnswer}">A</td>
+							<td>
+								<div class="mcq-action-buttons">
+									
+									<a th:href="@{/admin/mcq/question/{id}/edit(id=${q.id})}"
+										class="mcq-action-btn mcq-btn-edit">Edit</a>
+
+								
+									<form
+										th:action="@{/admin/mcq/question/{id}/delete(id=${q.id})}"
+										method="post" style="display: inline;"
+										onsubmit="return confirm('Are you sure you want to delete this question?');">
+										<button type="submit" class="mcq-action-btn mcq-btn-delete">Delete</button>
+									</form>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div th:if="${questionPage.totalPages > 1}" class="mcq-pagination">
+				<a
+					th:href="${currentPage > 0} ? @{/admin/mcq/exam/{examId}/manage-questions(examId=${exam.id}, page=${currentPage - 1})} : '#'"
+					th:classappend="${currentPage == 0} ? 'disabled' : ''">Previous</a>
+
+				<span
+					th:each="i : ${#numbers.sequence(0, questionPage.totalPages - 1)}">
+					<a
+					th:href="@{/admin/mcq/exam/{examId}/manage-questions(examId=${exam.id}, page=${i})}"
+					th:classappend="${currentPage == i} ? 'active' : ''"
+					th:text="${i + 1}">1</a>
+				</span> <a
+					th:href="${currentPage < questionPage.totalPages - 1} ? @{/admin/mcq/exam/{examId}/manage-questions(examId=${exam.id}, page=${currentPage + 1})} : '#'"
+					th:classappend="${currentPage == questionPage.totalPages - 1} ? 'disabled' : ''">Next</a>
+			</div>
+		</div>
+
+	</section>
+</body>
+</html>

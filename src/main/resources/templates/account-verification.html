@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Verification</title>
+</head>
+<body>
+<section th:fragment="mainContent" id="mainContent">
+
+	<!-- box Section Starts Here  -->
+
+		<section class="lbox full_width">
+			<div class="lbox_container content_width">
+				<h1>Account Verification</h1>
+			</div>
+		</section>
+
+		<!-- box Section Ends Here  -->
+
+
+    <div class="verify-container" th:if="${successMsg}">
+        <div class="icon success">✅</div>
+        <h1>Account Verified!</h1>
+        <p th:text="${successMsg}"></p>
+        <a th:href="@{/signin}">Go to Login</a>
+    </div>
+
+    <div class="verify-container" th:if="${errorMsg}">
+        <div class="icon error">❌</div>
+        <h1>Verification Failed</h1>
+        <p th:text="${errorMsg}"></p>
+        <a th:href="@{/register}">Register Again</a>
+    </div>
+
+</section>
+</body>
+</html>

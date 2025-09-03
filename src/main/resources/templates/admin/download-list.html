@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+<meta charset="UTF-8">
+<title>Download List</title>
+</head>
+<body>
+	<section th:fragment="mainContent" id="mainContent">
+		<section class="download-list-section full_width">
+			<div class="download-list-container content_width">
+				<h2 class="download-title">Download Filtered User List</h2>
+
+				<form th:action="@{/admin/exportUsers}" method="post"
+					class="download-form">
+
+					<!-- Filters Row -->
+					<div class="download-filter-row">
+						<!-- Role -->
+						<div class="download-form-group">
+							<label for="role">Role</label> <select name="role" id="role">
+								<option value="">All</option>
+								<option value="ROLE_ADMIN">ROLE_ADMIN</option>
+								<option value="ROLE_STUDENT">ROLE_STUDENT</option>
+							</select>
+						</div>
+
+						<!-- Academic Year -->
+						<div class="download-form-group">
+							<label for="academicYear">Academic Year</label> <select
+								name="academicYear" id="academicYear">
+								<option value="">All</option>
+								<option th:each="year : ${academicYears}"
+									th:value="${year.year}" th:text="${year.year}"></option>
+							</select>
+						</div>
+
+						<!-- Branch and Section -->
+						<div class="download-form-group">
+							<label for="branchAndSection">Branch & Section</label> <select
+								name="branchAndSection" id="branchAndSection">
+								<option value="" disabled selected>Select your branch</option>
+								<option value="CSE A">CSE A</option>
+								<option value="CSE B">CSE B</option>
+								<option value="CSE C">CSE C</option>
+								<option value="CST A">CST A</option>
+								<option value="CST B">CST B</option>
+								<option value="CS-IT">CS-IT</option>
+								<option value="CS-AIML">CS-AIML</option>
+								<option value="CS-DS">CS-DS</option>
+								<option value="BCA">BCA</option>
+								<option value="MCA">MCA</option>
+							</select>
+						</div>
+					</div>
+
+					<!-- Sorting Row -->
+					<div class="download-sort-row">
+						<div class="download-form-group">
+							<label for="sortOrder">Sort Order</label> <select
+								name="sortOrder" id="sortOrder">
+								<option value="asc">Ascending</option>
+								<option value="desc">Descending</option>
+							</select>
+						</div>
+
+						<div class="download-form-group">
+							<label for="sortBy">Sort By</label> <select name="sortBy"
+								id="sortBy">
+								<option value="" disabled selected>Select sort field</option>
+								<option value="name">Name</option>
+								<option value="academicYear">Academic Year</option>
+								<option value="branchAndSection">Branch & Section</option>
+							</select>
+						</div>
+
+						<!-- Date Filters -->
+						<div class="download-form-group">
+							<label for="fromDate">From Date</label> <input type="date"
+								name="fromDate" id="fromDate" />
+						</div>
+						<div class="download-form-group">
+							<label for="toDate">To Date</label> <input type="date"
+								name="toDate" id="toDate" />
+						</div>
+
+					</div>
+
+					<!-- Fields Selection -->
+					<div class="field-selection-box">
+						<h4>Select Fields to Include</h4>
+						<div class="field-checkboxes">
+							<label><input type="checkbox" name="fields" value="name" />
+								Name</label> <label><input type="checkbox" name="fields"
+								value="email" /> Email</label> <label><input type="checkbox"
+								name="fields" value="collegeEmail" /> College Email</label> <label><input
+								type="checkbox" name="fields" value="registrationNumber" />
+								Registration Number</label> <label><input type="checkbox"
+								name="fields" value="academicYear" /> Academic Year</label> <label><input
+								type="checkbox" name="fields" value="branchAndSection" />
+								Branch & Section</label> <label><input type="checkbox"
+								name="fields" value="currentYear" /> Current Year</label> <label><input
+								type="checkbox" name="fields" value="contactNumber" /> Contact
+								Number</label> <label><input type="checkbox" name="fields"
+								value="whatsappNumber" /> WhatsApp Number</label> <label><input
+								type="checkbox" name="fields" value="profileImage" /> Profile
+								Image</label> <label><input type="checkbox" name="fields"
+								value="bio" /> Bio</label> <label><input type="checkbox"
+								name="fields" value="all" /> All</label>
+						</div>
+					</div>
+
+					<!-- Submit Buttons -->
+					<div class="download-submit-btns">
+						<button type="submit" name="format" value="pdf">Download
+							as PDF</button>
+						<button type="submit" name="format" value="excel">Download
+							as Excel</button>
+					</div>
+
+				</form>
+			</div>
+		</section>
+	</section>
+</body>
+</html>

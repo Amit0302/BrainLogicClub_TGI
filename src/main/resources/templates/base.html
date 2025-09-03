@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:fragment="Layout(title, mainContent)">
+<head>
+<!-- Title -->
+<title th:replace="${title}"></title>
+
+<!-- Essential Meta Tags -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="description"
+	content="Brain Logic - A hub for logical thinkers, innovators, and tech enthusiasts.">
+<meta name="keywords"
+	content="Brain Logic, tech club, tat, trident, technology, hackathon, innovation, logic, technology, students, engineering">
+<meta name="author" content="Brain Logic Club">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:title" content="Brain Logic">
+<meta property="og:description"
+	content="Join the Brain Logic Club to explore and innovate in technology and logical thinking.">
+<meta property="og:image" th:content="@{/images/main_logo.png}">
+<meta property="og:url" content="https://brainlogic.trident.ac.in">
+<meta property="og:type" content="website">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brain Logic">
+<meta name="twitter:description"
+	content="Join the Brain Logic Club to explore and innovate in technology and logical thinking.">
+<meta name="twitter:image" th:content="@{/images/main_logo.png}">
+
+<!-- Favicon -->
+<link rel="apple-touch-icon" sizes="57x57"
+	th:href="@{/images/fav/apple-icon-57x57.png}">
+<link rel="apple-touch-icon" sizes="60x60"
+	th:href="@{/images/fav/apple-icon-60x60.png}">
+<link rel="apple-touch-icon" sizes="72x72"
+	th:href="@{/images/fav/apple-icon-72x72.png}">
+<link rel="apple-touch-icon" sizes="76x76"
+	th:href="@{/images/fav/apple-icon-76x76.png}">
+<link rel="apple-touch-icon" sizes="114x114"
+	th:href="@{/images/fav/apple-icon-114x114.png}">
+<link rel="apple-touch-icon" sizes="120x120"
+	th:href="@{/images/fav/apple-icon-120x120.png}">
+<link rel="apple-touch-icon" sizes="144x144"
+	th:href="@{/images/fav/apple-icon-144x144.png}">
+<link rel="apple-touch-icon" sizes="152x152"
+	th:href="@{/images/fav/apple-icon-152x152.png}">
+<link rel="apple-touch-icon" sizes="180x180"
+	th:href="@{/images/fav/apple-icon-180x180.png}">
+<link rel="icon" type="image/png" sizes="192x192"
+	th:href="@{/images/fav/android-icon-192x192.png}">
+<link rel="icon" type="image/png" sizes="32x32"
+	th:href="@{/images/fav/favicon-32x32.png}">
+<link rel="icon" type="image/png" sizes="96x96"
+	th:href="@{/images/fav/favicon-96x96.png}">
+<link rel="icon" type="image/png" sizes="16x16"
+	th:href="@{/images/fav/favicon-16x16.png}">
+<link rel="manifest" th:href="@{/images/fav/manifest.json}">
+
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage"
+	th:content="@{/images/fav/ms-icon-144x144.png}">
+<meta name="theme-color" content="#ffffff">
+
+<!-- Preconnects for Faster Loading -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+<!-- Fonts -->
+<link
+	href="https://fonts.googleapis.com/css2?family=Nunito:wght@200..1000&display=swap"
+	rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+	integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+	crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<!-- Swiper JS for Sliders -->
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<!-- Stylesheet -->
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/lightbox.css}">
+<link rel="stylesheet" th:href="@{/css/swiper-bundle.min.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/theme/dracula.min.css">
+
+<!-- Security Headers -->
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-XSS-Protection" content="1; mode=block">
+<meta name="_csrf" th:content="${_csrf.token}" />
+<meta name="_csrf_header" th:content="${_csrf.headerName}" />
+
+<!-- SEO Enhancements -->
+<link rel="canonical" href="https://brainlogic.trident.ac.in">
+<meta name="theme-color" content="#2d89ef">
+<meta name="msapplication-navbutton-color" content="#2d89ef">
+<meta name="apple-mobile-web-app-status-bar-style"
+	content="black-translucent">
+
+<!-- Loading Performance -->
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//fonts.gstatic.com">
+<link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" th:href="@{/css/style.css}" as="style">
+<link rel="preload"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+	as="style">
+</head>
+
+<body>
+	<!-- Header Part Starts Here  -->
+	<th:block th:if="${user?.role != 'ROLE_ADMIN'}">
+		<header class="header1 full_width">
+			<div class="container content_width">
+				<p>
+					<span>Brain Logic:</span> Unlocking Logic, One Line at a Time🖥️
+				</p>
+				<div class="header_social">
+					<a
+						href="https://www.linkedin.com/in/brain-logic-tech-club-6bb2622ba"
+						target="_blank" aria-label="LinkedIn"> <i
+						class="fa-brands fa-linkedin" style="color: #ffffff;"></i>
+					</a> <a href="https://www.instagram.com/brainlogic.techclub"
+						target="_blank" aria-label="Instagram"> <i
+						class="fa-brands fa-instagram" style="color: #ffffff;"></i>
+					</a> <a href="https://www.facebook.com/profile.php?id=61551485055253"
+						target="_blank" aria-label="Facebook"> <i
+						class="fa-brands fa-facebook" style="color: #ffffff;"></i>
+					</a> <a href="https://youtube.com/@thebrainlogicclub" target="_blank"
+						aria-label="YouTube"> <i class="fa-brands fa-youtube"
+						style="color: #ffffff;"></i>
+					</a> <a href="https://github.com/BrainLogicClub" target="_blank"
+						aria-label="YouTube"> <i class="fa-brands fa-github"
+						style="color: #ffffff;"></i>
+					</a>
+
+				</div>
+			</div>
+		</header>
+	</th:block>
+
+	<header class="header2 full_width">
+		<div class="container content_width">
+			<div class="logo box1">
+				<a href="/"> <img th:src="@{/images/Logo_Main.png}" alt=""
+					class="bl_logo"></a> <img th:src="@{/images/tat_logo.png}" alt=""
+					class="tat_logo">
+			</div>
+			<div class="menu box1">
+				<nav class="nav" aria-label="Main site navigation">
+					<ul id="menulist">
+						<li><a th:href="@{/}">Home</a></li>
+						<li><a th:href="@{/about}">About</a></li>
+						<li><a th:href="@{/event}">Events</a></li>
+						<li><a th:href="@{/gallery}">Gallery</a></li>
+						<li><a th:href="@{/contact}">Contact</a></li>
+						<th:block th:if="${user == null}">
+							<li><a th:href="@{/signin}" class="nav-btn"><i
+									class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+							<li><a th:href="@{/register}" class="nav-btn"><i
+									class="fa-regular fa-id-card"></i> Register</a></li>
+						</th:block>
+						
+						<th:block th:if="${user != null}">
+							<th:block th:if="${user.role == 'ROLE_STUDENT'}">
+								<li><a th:href="@{/student/}" class="nav-btn"><i
+										class="fa-solid fa-table-columns"></i> Dashboard</a></li>
+								<!-- The Logout link is now a form -->
+								<li>
+									<form th:action="@{/logout}" method="post"
+										style="display: inline;">
+										<button type="submit" class="nav-btn logout-button-style">
+											<i class="fa-solid fa-right-from-bracket"></i> Logout
+										</button>
+									</form>
+								</li>
+							</th:block>
+
+							<th:block th:if="${user.role == 'ROLE_ADMIN'}">
+								<li><a th:href="@{/admin/}" class="nav-btn"><i
+										class="fa-solid fa-table-columns"></i> Dashboard</a></li>
+								<!-- This Logout link is also a form -->
+								<li>
+									<form th:action="@{/logout}" method="post"
+										style="display: inline;">
+										<button type="submit" class="nav-btn logout-button-style">
+											<i class="fa-solid fa-right-from-bracket"></i> Logout
+										</button>
+									</form>
+								</li>
+							</th:block>
+						</th:block>
+					</ul>
+				</nav>
+			</div>
+			<div class="mob_menu " onclick="toggleMenu()">
+				<i class="fa-solid fa-bars"></i>
+			</div>
+		</div>
+	</header>
+
+	<!-- Header Part Ends Here  -->
+
+	<div th:replace="${mainContent}"></div>
+
+	<!-- Footer Section Starts Here  -->
+	<footer class="footer full_width">
+		<div class="footer_container content_width">
+
+			<div class="logo box9">
+				<img th:src="@{/images/Logo_Main.png}" alt="Brain Logic Club Logo">
+			</div>
+
+			<div class="text box9">
+				<h3>
+					Brain Logic Club <br> Trident Academy of Technology
+				</h3>
+			</div>
+
+			<div class="main_social box9">
+				<a
+					href="https://www.linkedin.com/in/brain-logic-tech-club-6bb2622ba"
+					target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+					<i class="fa-brands fa-linkedin" style="color: #0a66c2;"></i>
+				</a> <a href="https://www.instagram.com/brainlogic.techclub"
+					target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+					<i class="fa-brands fa-instagram" style="color: #c32aa3;"></i>
+				</a> <a href="https://www.facebook.com/profile.php?id=61551485055253"
+					target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+					<i class="fa-brands fa-facebook" style="color: #1877f2;"></i>
+				</a> <a href="https://youtube.com/@thebrainlogicclub" target="_blank"
+					rel="noopener noreferrer" aria-label="YouTube"> <i
+					class="fa-brands fa-youtube" style="color: #ff0000;"></i>
+				</a> <a href="https://github.com/BrainLogicClub" target="_blank"
+					rel="noopener noreferrer" aria-label="GitHub"> <i
+					class="fa-brands fa-github" style="color: #000000;"></i>
+				</a>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Footer Section Ends Here  -->
+
+	<!-- Footer1 Section Starts Here  -->
+
+	<footer class="footer1 full_width">
+		<div class="footer_container1 content_width">
+			<div class="text1 box10">
+				<h3>
+					Designed and Developed by <a href="https://amitkumarbarik.com/"
+						target="_blank">amitkumar08_</a>
+				</h3>
+			</div>
+			<div class="text2 box10">
+				<h3>© Brain Logic. All rights reserved.</h3>
+			</div>
+		</div>
+	</footer>
+	<!-- Footer1 Section Ends Here  -->
+
+	<!-- External CDN (no change needed) -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+	<!-- Local JS Files - Use th:src -->
+	<script th:src="@{/js/res_nav.js}"></script>
+	<script th:src="@{/js/alumni_slider.js}"></script>
+	<script th:src="@{/js/lightbox-plus-jquery.js}"></script>
+
+	<script
+		src="https://unpkg.com/@studio-freight/lenis@1.0.26/bundled/lenis.min.js"></script>
+   
+	<script>
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // easeOutExpo
+    smooth: true
+  })
+
+  function raf(time) {
+    lenis.raf(time)
+    requestAnimationFrame(raf)
+  }
+
+  requestAnimationFrame(raf)
+</script>
+
+</body>
+</html>

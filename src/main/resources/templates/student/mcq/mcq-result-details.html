@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: Layout(~{::title}, ~{::#mainContent})}">
+<head>
+    <title>Exam Results</title>
+
+</head>
+<body>
+<section id="mainContent" th:fragment="mainContent" class="mcq-results-container">
+
+    <div class="mcq-results-header">
+        <h1 th:text="${resultView.exam.title}">Exam Results</h1>
+        <p>Here's a summary of your performance and the leaderboard.</p>
+    </div>
+
+    <div class="mcq-results-grid">
+        <div class="mcq-score-card">
+            <div class="mcq-score-card-label">Your Score</div>
+            <div class="mcq-score-card-value mcq-your-score" th:text="${resultView.studentSubmission.score}">25</div>
+        </div>
+        <div class="mcq-score-card">
+            <div class="mcq-score-card-label">Top Score</div>
+            <div class="mcq-score-card-value mcq-top-score" th:text="${resultView.topScore}">45</div>
+        </div>
+    </div>
+
+    <div class="mcq-leaderboard-card">
+        <div class="mcq-leaderboard-header">Top 10 Leaderboard</div>
+        <div class="mcq-table-wrapper">
+            <table class="mcq-leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Registration No.</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="entry, iterStat : ${resultView.leaderboard}">
+                        <td>
+                            <span class="mcq-rank-badge" 
+                                  th:classappend="${iterStat.count <= 3} ? 'mcq-rank-' + ${iterStat.count} : ''"
+                                  th:text="${iterStat.count}">1</span>
+                        </td>
+                        <td th:text="${entry.student.name}">Student Name</td>
+                        <td th:text="${entry.student.registrationNumber}">REG12345</td>
+                        <td th:text="${entry.score}">45</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mcq-back-button-container">
+        <a th:href="@{/student/mcq-exams/attended}" class="mcq-back-btn">Back to My Exams</a>
+    </div>
+
+</section>
+</body>
+</html>
