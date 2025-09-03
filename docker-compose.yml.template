@@ -1,0 +1,42 @@
+# Docker Compose Configuration for Brain Logic Club (Template)
+# INSTRUCTIONS:
+# 1. Rename this file to "docker-compose.yml"
+# 2. Replace the placeholder values below (like <your_db_password>) with your local settings.
+# 3. Make sure the Docker images 'blc-main-app' and 'blc-judge-engine' are built.
+# 4. Run 'docker-compose up -d' to start the application.
+
+version: '3.8'
+
+services:
+  # Service 1: The Main BLC Website
+  main-app:
+    image: blc-main-app
+    restart: always
+    ports:
+      - "1111:1111"
+    environment:
+      # These internal URLs are for container-to-container communication and should not be changed.
+      - JUDGE_ENGINE_URL=http://judge-engine:1010/api/v1/judge/execute
+
+      # --- IMPORTANT: CONFIGURE YOUR LOCAL DATABASE ---
+      - SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/<your_db_name>
+      - SPRING_DATASOURCE_USERNAME=<your_db_user>
+      - SPRING_DATASOURCE_PASSWORD=<your_db_password>
+
+      # These internal paths are for the volume mount and should not be changed.
+      - FILE_UPLOAD_DIR=/app/uploads
+      - FILE_RESOURCE_LOCATIONS=file:/app/uploads/
+    volumes:
+      # Maps a folder on your computer to a folder inside the container for permanent file storage.
+      # Example for Windows: D:/blc_uploads:/app/uploads
+      # Example for Mac/Linux: ~/blc_uploads:/app/uploads
+      - <path_to_your_local_uploads_folder>:/app/uploads
+
+  # Service 2: The Judge Engine
+  judge-engine:
+    image: blc-judge-engine
+    restart: always
+    environment:
+      # This internal URL should not be changed.
+      - MAIN_APP_URL=http://main-app:1111
+      - SPRING_RABBITMQ_HOST=localhost
